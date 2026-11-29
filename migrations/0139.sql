@@ -1,7 +1,7 @@
 DROP TRIGGER create_internal_recipe;
 CREATE TRIGGER create_internal_recipe AFTER INSERT ON meal_plan
 BEGIN
-	/* This contains practically the same logic as the trigger remove_internal_recipe */
+	/* This contains practically the same logic as the trigger update_internal_recipe */
 
 	-- Create a recipe per day
 	DELETE FROM recipes

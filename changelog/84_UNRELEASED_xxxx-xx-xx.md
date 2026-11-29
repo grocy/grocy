@@ -50,7 +50,7 @@
 
 ### General
 
-- xxx
+- Optimized database performance affecting any transactions related to recipes and the meal plan
 
 ### API
 

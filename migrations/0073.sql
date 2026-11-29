@@ -1,7 +1,7 @@
 DROP TRIGGER create_internal_recipe;
 CREATE TRIGGER create_internal_recipe AFTER INSERT ON meal_plan
 BEGIN
-	/* This contains practically the same logic as the trigger remove_internal_recipe */
+	/* This contains practically the same logic as the trigger update_internal_recipe */
 
 	-- Create a recipe per day
 	DELETE FROM recipes
@@ -12,7 +12,7 @@ BEGIN
 		(id, name, type)
 	VALUES
 		((SELECT MIN(id) - 1 FROM recipes), NEW.day, 'mealplan-day');
-	
+
 	-- Create a recipe per week
 	DELETE FROM recipes
 	WHERE name = LTRIM(STRFTIME('%Y-%W', NEW.day), '0')
@@ -22,7 +22,7 @@ BEGIN
 		(id, name, type)
 	VALUES
 		((SELECT MIN(id) - 1 FROM recipes), LTRIM(STRFTIME('%Y-%W', NEW.day), '0'), 'mealplan-week');
-	
+
 	-- Delete all current nestings entries for the day and week recipe
 	DELETE FROM recipes_nestings
 	WHERE recipe_id IN (SELECT id FROM recipes WHERE name = NEW.day AND type = 'mealplan-day')
@@ -58,7 +58,7 @@ BEGIN
 		(id, name, type)
 	VALUES
 		((SELECT MIN(id) - 1 FROM recipes), OLD.day, 'mealplan-day');
-	
+
 	-- Create a recipe per week
 	DELETE FROM recipes
 	WHERE name = LTRIM(STRFTIME('%Y-%W', OLD.day), '0')
@@ -68,7 +68,7 @@ BEGIN
 		(id, name, type)
 	VALUES
 		((SELECT MIN(id) - 1 FROM recipes), LTRIM(STRFTIME('%Y-%W', OLD.day), '0'), 'mealplan-week');
-	
+
 	-- Delete all current nestings entries for the day and week recipe
 	DELETE FROM recipes_nestings
 	WHERE recipe_id IN (SELECT id FROM recipes WHERE name = OLD.day AND type = 'mealplan-day')
