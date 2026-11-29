@@ -1,7 +1,7 @@
 var labels = [];
 var data = [];
 var totalAmount = 0.0;
-$("#metrics-table tbody tr").each(function()
+$("#metrics-table tbody tr").each(function ()
 {
 	var self = $(this);
 	labels.push(self.find("td:eq(0)").text().trim());
@@ -15,10 +15,10 @@ var backgroundColors = [];
 var colorChoiceIndex = 0;
 for (i = 0; i < data.length; i++)
 {
-	if (i + 1 == Chart.colorschemes.brewer.Paired12.length)
+	if (i % Chart.colorschemes.brewer.Paired12.length == 0)
 	{
 		// Restart background color choices
-		colorChoiceIndex = 1;
+		colorChoiceIndex = 0;
 	}
 	backgroundColors.push(Chart.colorschemes.brewer.Paired12[colorChoiceIndex]);
 	colorChoiceIndex++;
@@ -117,7 +117,7 @@ $("#daterange-filter").daterangepicker({
 	"applyLabel": __t("Apply"),
 	"cancelLabel": __t("Cancel"),
 	"ranges": ranges
-}, function(start, end, label)
+}, function (start, end, label)
 {
 	UpdateUriParam("start_date", start.format("YYYY-MM-DD"));
 	UpdateUriParam("end_date", end.format("YYYY-MM-DD"))
@@ -125,12 +125,12 @@ $("#daterange-filter").daterangepicker({
 });
 $('[data-range-key="Custom Range"]').text(__t("Custom range")); // customRangeLabel option doesn't work, however
 
-$("#daterange-filter").on("cancel.daterangepicker", function(ev, picker)
+$("#daterange-filter").on("cancel.daterangepicker", function (ev, picker)
 {
 	$(this).val(startDate + " - " + endDate);
 });
 
-$("#clear-filter-button").on("click", function()
+$("#clear-filter-button").on("click", function ()
 {
 	RemoveUriParam("start_date");
 	RemoveUriParam("end_date");
@@ -138,13 +138,13 @@ $("#clear-filter-button").on("click", function()
 	window.location.reload();
 });
 
-$("#product-group-filter").on("change", function()
+$("#product-group-filter").on("change", function ()
 {
 	UpdateUriParam("product-group", $(this).val());
 	window.location.reload();
 });
 
-$(".group-by-button").on("click", function(e)
+$(".group-by-button").on("click", function (e)
 {
 	e.preventDefault();
 

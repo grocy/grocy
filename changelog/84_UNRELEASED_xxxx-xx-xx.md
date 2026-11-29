@@ -10,7 +10,7 @@
 
 ### Stock
 
-- xxx
+- Fixed that pie chart items on the stock report "Spendings" were not colored when having more than 22 entries
 
 ### Shopping list
 
