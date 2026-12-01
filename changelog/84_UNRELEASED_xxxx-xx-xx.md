@@ -14,7 +14,7 @@
 
 ### Shopping list
 
-- xxx
+- It's now possible to copy a shopping list (button/dropdown menu "List actions" on the shopping list page)
 
 ### Recipes
 
@@ -54,4 +54,5 @@
 
 ### API
 
+- New API endpoint `/stock/shoppinglist/copy` (to copy a shopping list)
 - The API endpoints `/stock/products/{productId}/open` and `/stock/products/by-barcode/{barcode}/open` now support a new (optional) `location_id` request body parameter (to only open stock entries at that location)

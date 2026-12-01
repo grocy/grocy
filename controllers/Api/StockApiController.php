@@ -225,6 +225,33 @@ class StockApiController extends BaseApiController
 		}
 	}
 
+	public function CopyShoppingList(Request $request, Response $response, array $args)
+	{
+		User::CheckPermission($request, User::PERMISSION_SHOPPINGLIST_ITEMS_ADD);
+
+		try
+		{
+			$requestBody = $this->GetParsedAndFilteredRequestBody($request);
+
+			if (array_key_exists('list_id', $requestBody) && !empty($requestBody['list_id']) && is_numeric($requestBody['list_id']))
+			{
+				$listId = $requestBody['list_id'];
+			}
+			else
+			{
+				throw new \Exception('No valid list_id was supplied');
+			}
+
+			return $this->ApiResponse($response, [
+				'created_object_id' => StockService::GetInstance()->CopyShoppingList($listId)
+			]);
+		}
+		catch (\Exception $ex)
+		{
+			return $this->GenericErrorResponse($response, $ex->getMessage());
+		}
+	}
+
 	public function ClearShoppingList(Request $request, Response $response, array $args)
 	{
 		User::CheckPermission($request, User::PERMISSION_SHOPPINGLIST_ITEMS_DELETE);

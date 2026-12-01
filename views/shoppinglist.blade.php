@@ -80,6 +80,12 @@
 							{{ $__t('Delete shopping list') }}
 						</a>
 						<div class="dropdown-divider"></div>
+						<a id="copy-shopping-list-button"
+							class="dropdown-item"
+							href="#"
+							data-list-id="{{ $selectedShoppingListId }}">
+							{{ $__t('Copy') }}
+						</a>
 						<a id="print-shopping-list-button"
 							class="dropdown-item"
 							href="#">

@@ -345,6 +345,37 @@ class StockService extends BaseService
 		}
 	}
 
+	public function CopyShoppingList(int $listId)
+	{
+		if (!$this->ShoppingListExists($listId))
+		{
+			throw new \Exception('Shopping list does not exist');
+		}
+
+		$newName = LocalizationService::GetInstance()->__t('Copy of %s', $this->DB->shopping_lists($listId)->name);
+
+		DatabaseService::GetInstance()->ExecuteDbStatement(
+			'INSERT INTO shopping_lists
+				(name, description)
+			SELECT :new_name, description
+			FROM shopping_lists
+			WHERE id = :list_id',
+			['list_id' => $listId, 'new_name' => $newName]
+		);
+		$lastInsertId = $this->DB->lastInsertId();
+
+		DatabaseService::GetInstance()->ExecuteDbStatement(
+			'INSERT INTO shopping_list
+				(shopping_list_id, product_id, note, amount, done, qu_id)
+			SELECT :new_list_id, product_id, note, amount, done, qu_id
+			FROM shopping_list
+			WHERE shopping_list_id = :old_list_id',
+			['old_list_id' => $listId, 'new_list_id' => $lastInsertId]
+		);
+
+		return $lastInsertId;
+	}
+
 	public function ClearShoppingList($listId = 1, $doneOnly = false)
 	{
 		if (!$this->ShoppingListExists($listId))
