@@ -1742,15 +1742,42 @@ class StockService extends BaseService
 				$factor = $conversion->factor;
 			}
 
-			DatabaseService::GetInstance()->ExecuteDbStatement('UPDATE stock SET product_id = ' . $productIdToKeep . ', amount = amount * ' . $factor . ' WHERE product_id = ' . $productIdToRemove);
-			DatabaseService::GetInstance()->ExecuteDbStatement('UPDATE stock_log SET product_id = ' . $productIdToKeep . ', amount = amount * ' . $factor . ' WHERE product_id = ' . $productIdToRemove);
-			DatabaseService::GetInstance()->ExecuteDbStatement('UPDATE product_barcodes SET product_id = ' . $productIdToKeep . ' WHERE product_id = ' . $productIdToRemove);
-			DatabaseService::GetInstance()->ExecuteDbStatement('UPDATE quantity_unit_conversions SET product_id = ' . $productIdToKeep . ' WHERE product_id = ' . $productIdToRemove);
-			DatabaseService::GetInstance()->ExecuteDbStatement('UPDATE recipes_pos SET product_id = ' . $productIdToKeep . ', amount = amount * ' . $factor . ' WHERE product_id = ' . $productIdToRemove);
-			DatabaseService::GetInstance()->ExecuteDbStatement('UPDATE recipes SET product_id = ' . $productIdToKeep . ' WHERE product_id = ' . $productIdToRemove);
-			DatabaseService::GetInstance()->ExecuteDbStatement('UPDATE meal_plan SET product_id = ' . $productIdToKeep . ', product_amount = product_amount * ' . $factor . ' WHERE product_id = ' . $productIdToRemove);
-			DatabaseService::GetInstance()->ExecuteDbStatement('UPDATE shopping_list SET product_id = ' . $productIdToKeep . ', amount = amount * ' . $factor . ' WHERE product_id = ' . $productIdToRemove);
-			DatabaseService::GetInstance()->ExecuteDbStatement('DELETE FROM products WHERE id = ' . $productIdToRemove);
+			DatabaseService::GetInstance()->ExecuteDbStatement(
+				'UPDATE stock SET product_id = :product_id_to_keep, amount = amount * :factor WHERE product_id = :product_id_to_remove',
+				['product_id_to_keep' => $productIdToKeep, 'product_id_to_remove' => $productIdToRemove, 'factor' => $factor]
+			);
+			DatabaseService::GetInstance()->ExecuteDbStatement(
+				'UPDATE stock_log SET product_id = :product_id_to_keep, amount = amount * :factor WHERE product_id = :product_id_to_remove',
+				['product_id_to_keep' => $productIdToKeep, 'product_id_to_remove' => $productIdToRemove, 'factor' => $factor]
+			);
+			DatabaseService::GetInstance()->ExecuteDbStatement(
+				'UPDATE product_barcodes SET product_id = :product_id_to_keep WHERE product_id = :product_id_to_remove',
+				['product_id_to_keep' => $productIdToKeep, 'product_id_to_remove' => $productIdToRemove]
+			);
+			DatabaseService::GetInstance()->ExecuteDbStatement(
+				'UPDATE quantity_unit_conversions SET product_id = :product_id_to_keep WHERE product_id = :product_id_to_remove',
+				['product_id_to_keep' => $productIdToKeep, 'product_id_to_remove' => $productIdToRemove]
+			);
+			DatabaseService::GetInstance()->ExecuteDbStatement(
+				'UPDATE recipes_pos SET product_id = :product_id_to_keep, amount = amount * :factor WHERE product_id = :product_id_to_remove',
+				['product_id_to_keep' => $productIdToKeep, 'product_id_to_remove' => $productIdToRemove, 'factor' => $factor]
+			);
+			DatabaseService::GetInstance()->ExecuteDbStatement(
+				'UPDATE recipes SET product_id = :product_id_to_keep WHERE product_id = :product_id_to_remove',
+				['product_id_to_keep' => $productIdToKeep, 'product_id_to_remove' => $productIdToRemove]
+			);
+			DatabaseService::GetInstance()->ExecuteDbStatement(
+				'UPDATE meal_plan SET product_id = :product_id_to_keep, product_amount = product_amount * :factor WHERE product_id = :product_id_to_remove',
+				['product_id_to_keep' => $productIdToKeep, 'product_id_to_remove' => $productIdToRemove, 'factor' => $factor]
+			);
+			DatabaseService::GetInstance()->ExecuteDbStatement(
+				'UPDATE shopping_list SET product_id = :product_id_to_keep, amount = amount * :factor WHERE product_id = :product_id_to_remove',
+				['product_id_to_keep' => $productIdToKeep, 'product_id_to_remove' => $productIdToRemove, 'factor' => $factor]
+			);
+			DatabaseService::GetInstance()->ExecuteDbStatement(
+				'DELETE FROM products WHERE id = :product_id_to_remove',
+				['product_id_to_remove' => $productIdToRemove]
+			);
 		}
 		catch (\Exception $ex)
 		{
