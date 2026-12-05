@@ -473,6 +473,7 @@ $("#use_specific_stock_entry").on("change", function ()
 		$("#location_id_from").trigger('change');
 	}
 
+	$("#location_id_from").trigger("change");
 	Grocy.FrontendHelpers.ValidateForm("transfer-form");
 });
 

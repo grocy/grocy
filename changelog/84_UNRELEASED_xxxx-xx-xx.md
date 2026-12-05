@@ -10,6 +10,7 @@
 
 ### Stock
 
+- Fixed that on the transfer page the "Use a specific stock item" dropdown was not filtered correctly after selecting a product which has stock at more than one location
 - Fixed that pie chart items on the stock report "Spendings" were not colored when having more than 22 entries
 
 ### Shopping list
