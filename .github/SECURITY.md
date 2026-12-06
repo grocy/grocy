@@ -4,4 +4,4 @@ So unless something really bad can be abused _unauthenticated_, it's considered 
 
 **Anything which can only be abused authenticated is out of scope.**
 
-If you still believe you've discovered something critical, you've made absolutely sure that it's within the scope as defined by this security policy and you feel the need to contact me privately on that, please see [berrnd.de](https://berrnd.de) for any contact information.
+If you still believe you've discovered something critical, you're absolutely certain that it falls within the scope defined by this security policy, have reviewed the communication guidelines [as mentioned in README](https://github.com/grocy/grocy?tab=readme-ov-file#questions--help--bug-reports--feature-requests) and you still feel the need to contact me privately on that, please see [berrnd.de](https://berrnd.de) for any contact information.

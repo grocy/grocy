@@ -2,7 +2,7 @@
 
 <div align="center">
 <img alt="Logo" height="50" src="https://raw.githubusercontent.com/grocy/grocy/master/public/img/logo.svg?sanitize=true" />
-<h2>ERP beyond your fridge</h2>
+<h2>ERP Beyond Your Fridge</h2>
 <h3>Grocy is a web-based self-hosted groceries & household management solution for your home</h3>
 <em><h4>This is a hobby project by <a href="https://berrnd.de">Bernd Bestel</a></h4></em>
 </div>
@@ -20,16 +20,16 @@ See the website. &rarr; <https://grocy.info>
 
 ## Questions / Help / Bug Reports / Feature Requests
 
-- General help and usage questions &rarr;  [r/grocy on Reddit](https://www.reddit.com/r/grocy)
-- Bug Reports and Feature Requests &rarr; [Issue Tracker](https://github.com/grocy/grocy/issues/new/choose)
+- Help & Usage Questions &rarr;  [r/grocy on Reddit](https://www.reddit.com/r/grocy)
+- Bug Reports & Feature Requests &rarr; [Issue Tracker](https://github.com/grocy/grocy/issues/new/choose)
 
 _Please don't send me private messages or call me regarding anything Grocy. I check the issue tracker and the subreddit pretty much daily, but don't provide any support beyond that._
 
-## Community contributions
+## Community Contributions
 
 See the website for a list of community contributed Add-ons / Tools. &rarr; [https://grocy.info/addons](https://grocy.info/addons)
 
-## How to install
+## How to Install
 
 > Checkout [Grocy Desktop](https://github.com/grocy/grocy-desktop), if you want to run Grocy without having to manage a webserver just like a normal (Windows) desktop application.
 >
@@ -48,7 +48,7 @@ Alternatively clone this repository (the `release` branch always references the 
 
 See the website for more installation guides and troubleshooting help. &rarr; [https://grocy.info/links](https://grocy.info/links)
 
-### Platform support
+### Platform Support
 
 - PHP 8.5 (with SQLite 3.40+)
   - Required PHP extensions: `fileinfo`, `pdo_sqlite`, `gd`, `ctype`, `intl`, `zlib`, `mbstring`
@@ -58,7 +58,7 @@ See the website for more installation guides and troubleshooting help. &rarr; [h
 
 &rarr; https://hub.docker.com/r/linuxserver/grocy
 
-## How to update
+## How to Update
 
 - Overwrite everything with the [latest release](https://releases.grocy.info/latest) while keeping the `data` directory
 - Check `config-dist.php` for new configuration options and add them to your `data/config.php` where appropriate (the default values from `config-dist.php` will be used for not in `data/config.php` defined settings)
@@ -91,7 +91,7 @@ See the integrated Swagger UI instance on [/api](https://demo.grocy.info/api).
 
 The web frontend uses exactly this API for pretty much everything. So everything you can do there is also possible via the API.
 
-### Barcode readers & camera scanning
+### Barcode Readers & Camera Scanning
 
 Some fields (with a barcode icon) also allow to select a value by scanning a barcode. It works best when your barcode reader prefixes every barcode with a letter which is normally not part of a item name (I use a `$`) and sends a `TAB` after a scan.
 
@@ -99,7 +99,7 @@ Additionally it's also possible to use your device camera to scan a barcode by u
 
 _My personal recommendation: Use a USB barcode laser scanner. They are cheap and work 1000% better, faster, under any lighting condition and from any angle._
 
-### Barcode lookup via external services
+### Barcode Lookup via External Services
 
 Products can be directly added to the database via looking them up against external services by a barcode.
 
@@ -109,7 +109,7 @@ A plugin for [Open Food Facts](https://world.openfoodfacts.org/) is included and
 
 See that plugin or `plugins/DemoBarcodeLookupPlugin.php` for a commented example implementation if you want to build a plugin.
 
-### Input shorthands for date fields
+### Input Shorthands for Date Fields
 
 For (productivity) reasons all date (and time) input (and display) fields use the ISO-8601 format regardless of localization.
 The following shorthands are available:
@@ -127,38 +127,38 @@ The following shorthands are available:
 - Shift + down/up arrow keys will increase/decrease the date by 1 month
 - Shift + right/left arrow keys will increase/decrease the date by 1 year
 
-### Keyboard shorthands for buttons
+### Keyboard Shorthands for Buttons
 
 Wherever a button contains a bold highlighted letter, this is a shortcut key.
 Example: Button "**P** Add as new product" can be "pressed" by using the `P` key on your keyboard.
 
-### Installable web app (PWA)
+### Installable Web App (PWA)
 
 Grocy's web frontend is responsive and an "installable web app" ([PWA](https://en.wikipedia.org/wiki/Progressive_web_app), without providing any offline usage capabilities), that provides a pretty native mobile app-like experience without the need for additional tools.
 
 - Quick video demo on Android/Firefox: <https://www.youtube.com/watch?v=L38drVZfwHs>
 - Quick video demo on Android/Chrome: <https://www.youtube.com/watch?v=rjLdXUFDNuk>
 
-### Database migrations
+### Database Migrations
 
 Database schema migration is done when visiting the root (`/`) route (click on the logo in the left upper edge) as needed and is also triggered automatically if the version has changed (so when an update has been made).
 
 _Please note: Database migrations are supposed to work between releases, not between every commit. If you want to run the current `master` branch (which is the development version), you need to handle that (and more) yourself._
 
-### Disable certain features
+### Disable Features
 
 If you don't use certain feature sets of Grocy (for example if you don't need "Chores"), there are feature flags per major feature set to hide/disable the related UI elements (see `config-dist.php`).
 
-### Adding your own CSS or JS without to have to modify the application itself
+### Custom JS / CSS
 
 - When the file `data/custom_js.html` exists, the contents of the file will be added just before `</body>` (end of body) on every page
 - When the file `data/custom_css.html` exists, the contents of the file will be added just before `</head>` (end of head) on every page
 
-### Demo mode
+### Demo Mode
 
 When the `MODE` setting is set to `dev`, `demo` or `prerelease`, the application will work in a demo mode which means authentication is disabled and some demo data will be generated during the database schema migration (pass the query parameter `nodemodata`, e.g. `https://grocy.example.com/?nodemodata` to skip that).
 
-### Embedded mode
+### Embedded Mode
 
 When the file `embedded.txt` exists, it must contain a valid and writable path which will be used as the data directory instead of `data` and authentication will be disabled (used in [Grocy Desktop](https://github.com/grocy/grocy-desktop)).
 
@@ -176,7 +176,7 @@ There is none. The progress of a specific bug/enhancement is always tracked in t
 
 ## Screenshots
 
-### Stock overview
+### Stock Overview
 
 ![Stock overview](https://github.com/grocy/grocy/raw/master/.github/publication_assets/stock.png "Stock overview")
 
@@ -188,7 +188,7 @@ There is none. The progress of a specific bug/enhancement is always tracked in t
 
 ![Meal Plan](https://github.com/grocy/grocy/raw/master/.github/publication_assets/mealplan.png "Meal Plan")
 
-### Chores overview
+### Chores Overview
 
 ![Chores overview](https://github.com/grocy/grocy/raw/master/.github/publication_assets/chores.png "Chores overview")
 
