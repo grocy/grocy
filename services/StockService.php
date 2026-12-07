@@ -1816,6 +1816,13 @@ class StockService extends BaseService
 		);
 		$lastInsertId = $this->DB->lastInsertId();
 
+		// First delete maybe auto created (by triggers on "products") product specific QU conversions
+		DatabaseService::GetInstance()->ExecuteDbStatement(
+			'DELETE FROM quantity_unit_conversions WHERE product_id = :last_insert_id',
+			['last_insert_id' => $lastInsertId]
+		);
+
+		// Copy product specific QU conversions
 		DatabaseService::GetInstance()->ExecuteDbStatement(
 			'INSERT INTO quantity_unit_conversions
 				(product_id, from_qu_id, to_qu_id, factor)
