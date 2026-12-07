@@ -29,6 +29,7 @@
 ### Chores
 
 - Fixed that skipping a chore consumed its "Consume product on chore execution" (if any)
+- Fixed that tracking a chore which has a "Consume product on chore execution" with currently not enough stock was possible (although it looked like it failed silently on the web frontend)
 
 ### Calendar
 

@@ -41,7 +41,7 @@
 				function (xhr)
 				{
 					Grocy.FrontendHelpers.EndUiBusy("choretracking-form");
-					console.error(xhr);
+					Grocy.FrontendHelpers.ShowGenericError('Error while saving, probably this item already exists', xhr.response);
 				}
 			);
 		},

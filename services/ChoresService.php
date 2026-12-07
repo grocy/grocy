@@ -187,6 +187,17 @@ class ChoresService extends BaseService
 			}
 		}
 
+		if ($chore->consume_product_on_execution == 1 && !$skipped && !empty($chore->product_id))
+		{
+			$stockAmount = $this->DB->stock()->where('product_id = :1', $chore->product_id)->sum('amount');
+			if ($stockAmount < $chore->product_amount)
+			{
+				throw new \Exception('Chore has a product to consume on execution of which not enough is in stock');
+			}
+			$transactionId = uniqid();
+			StockService::GetInstance()->ConsumeProduct($chore->product_id, $chore->product_amount, false, StockService::TRANSACTION_TYPE_CONSUME, 'default', null, null, $transactionId, true);
+		}
+
 		$scheduledExecutionTime = $this->DB->chores_current()->where('chore_id = :1', $chore->id)->fetch()->next_estimated_execution_time;
 		$logRow = $this->DB->chores_log()->createRow([
 			'chore_id' => $choreId,
@@ -197,12 +208,6 @@ class ChoresService extends BaseService
 		]);
 		$logRow->save();
 		$lastInsertId = $this->DB->lastInsertId();
-
-		if ($chore->consume_product_on_execution == 1 && !$skipped && !empty($chore->product_id))
-		{
-			$transactionId = uniqid();
-			StockService::GetInstance()->ConsumeProduct($chore->product_id, $chore->product_amount, false, StockService::TRANSACTION_TYPE_CONSUME, 'default', null, null, $transactionId, true);
-		}
 
 		if (!empty($chore->rescheduled_date))
 		{
@@ -260,9 +265,6 @@ class ChoresService extends BaseService
 		DatabaseService::GetInstance()->GetDbConnectionRaw()->beginTransaction();
 		try
 		{
-			$choreToKeep = $this->DB->chores($choreIdToKeep);
-			$choreToRemove = $this->DB->chores($choreIdToRemove);
-
 			DatabaseService::GetInstance()->ExecuteDbStatement('UPDATE chores_log SET chore_id = ' . $choreIdToKeep . ' WHERE chore_id = ' . $choreIdToRemove);
 			DatabaseService::GetInstance()->ExecuteDbStatement('DELETE FROM chores WHERE id = ' . $choreIdToRemove);
 		}
