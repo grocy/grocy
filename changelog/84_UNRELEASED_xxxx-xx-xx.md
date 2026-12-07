@@ -19,7 +19,7 @@
 
 ### Recipes
 
-- xxx
+- Optimized that when an ingredient has a "Variable amount" set, it's now consistently displayed without an additional unit everywhere
 
 ### Meal plan
 
