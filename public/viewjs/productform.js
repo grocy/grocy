@@ -392,7 +392,7 @@ $(window).on("message", function (e)
 	}
 });
 
-if (Grocy.EditMode === 'create')
+if (Grocy.EditMode === "create" || GetUriParam("flow") == "InplaceNewProductByExternalBarcodeLookupPlugin")
 {
 	if (Grocy.UserSettings.product_presets_location_id.toString() !== '-1')
 	{
