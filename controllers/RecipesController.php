@@ -71,7 +71,7 @@ class RecipesController extends BaseController
 			'recipes' => $recipes,
 			'internalRecipes' => $this->DB->recipes()->where("id IN (SELECT recipe_id FROM meal_plan_internal_recipe_relation WHERE $mealPlanWhereTimespan) OR id = $weekRecipeId")->fetchAll(),
 			'recipesResolved' => RecipesService::GetInstance()->GetRecipesResolved("recipe_id IN (SELECT recipe_id FROM meal_plan_internal_recipe_relation WHERE $mealPlanWhereTimespan) OR recipe_id = $weekRecipeId"),
-			'products' => $this->DB->products()->orderBy('name', 'COLLATE NOCASE'),
+			'products' => $this->DB->products_view()->orderBy('name', 'COLLATE NOCASE'),
 			'quantityUnits' => $this->DB->quantity_units()->orderBy('name', 'COLLATE NOCASE'),
 			'quantityUnitConversionsResolved' => $this->DB->cache__quantity_unit_conversions_resolved(),
 			'mealplanSections' => $this->DB->meal_plan_sections()->orderBy('sort_number'),
@@ -166,7 +166,7 @@ class RecipesController extends BaseController
 			'recipe' => $this->DB->recipes($recipeId),
 			'recipePositions' => $this->DB->recipes_pos()->where('recipe_id', $recipeId),
 			'mode' => $recipeId == 'new' ? 'create' : 'edit',
-			'products' => $this->DB->products()->orderBy('name', 'COLLATE NOCASE'),
+			'products' => $this->DB->products_view()->orderBy('name', 'COLLATE NOCASE'),
 			'quantityunits' => $this->DB->quantity_units(),
 			'recipes' => $this->DB->recipes()->where('type', RecipesService::RECIPE_TYPE_NORMAL)->orderBy('name', 'COLLATE NOCASE'),
 			'recipeNestings' => $this->DB->recipes_nestings()->where('recipe_id', $recipeId),
@@ -183,8 +183,7 @@ class RecipesController extends BaseController
 				'mode' => 'create',
 				'recipe' => $this->DB->recipes($args['recipeId']),
 				'recipePos' => new \stdClass(),
-				'products' => $this->DB->products()->where('active = 1')->orderBy('name', 'COLLATE NOCASE'),
-				'barcodes' => $this->DB->product_barcodes_comma_separated(),
+				'products' => $this->DB->products_view()->where('active = 1')->orderBy('name', 'COLLATE NOCASE'),
 				'quantityUnits' => $this->DB->quantity_units()->orderBy('name', 'COLLATE NOCASE'),
 				'quantityUnitConversionsResolved' => $this->DB->cache__quantity_unit_conversions_resolved()
 			]);
@@ -195,8 +194,7 @@ class RecipesController extends BaseController
 				'mode' => 'edit',
 				'recipe' => $this->DB->recipes($args['recipeId']),
 				'recipePos' => $this->DB->recipes_pos($args['recipePosId']),
-				'products' => $this->DB->products()->orderBy('name', 'COLLATE NOCASE'),
-				'barcodes' => $this->DB->product_barcodes_comma_separated(),
+				'products' => $this->DB->products_view()->orderBy('name', 'COLLATE NOCASE'),
 				'quantityUnits' => $this->DB->quantity_units()->orderBy('name', 'COLLATE NOCASE'),
 				'quantityUnitConversionsResolved' => $this->DB->cache__quantity_unit_conversions_resolved()
 			]);

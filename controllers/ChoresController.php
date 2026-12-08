@@ -26,7 +26,7 @@ class ChoresController extends BaseController
 				'userfields' => UserfieldsService::GetInstance()->GetFields('chores'),
 				'assignmentTypes' => GetClassConstants('\Grocy\Services\ChoresService', 'CHORE_ASSIGNMENT_TYPE_'),
 				'users' => $users,
-				'products' => $this->DB->products()->orderBy('name', 'COLLATE NOCASE')
+				'products' => $this->DB->products_view()->orderBy('name', 'COLLATE NOCASE')
 			]);
 		}
 		else
@@ -38,7 +38,7 @@ class ChoresController extends BaseController
 				'userfields' => UserfieldsService::GetInstance()->GetFields('chores'),
 				'assignmentTypes' => GetClassConstants('\Grocy\Services\ChoresService', 'CHORE_ASSIGNMENT_TYPE_'),
 				'users' => $users,
-				'products' => $this->DB->products()->orderBy('name', 'COLLATE NOCASE')
+				'products' => $this->DB->products_view()->orderBy('name', 'COLLATE NOCASE')
 			]);
 		}
 	}

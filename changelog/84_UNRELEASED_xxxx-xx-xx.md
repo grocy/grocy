@@ -53,6 +53,7 @@
 
 ### General
 
+- Optimized page load times of all pages where the product picker is displayed
 - Optimized database performance affecting any transactions related to recipes and the meal plan
 
 ### API
