@@ -50,8 +50,9 @@ See the website for more installation guides and troubleshooting help. &rarr; [h
 
 ### Platform Support
 
-- PHP 8.5 (with SQLite 3.40+)
+- PHP 8.5
   - Required PHP extensions: `fileinfo`, `pdo_sqlite`, `gd`, `ctype`, `intl`, `zlib`, `mbstring`
+- SQLite >= 3.40 and <= the version included in the current stable Debian release (higher versions may or may not work)
 - Recent Firefox, Chrome or Edge
 
 ## How to run using Docker
