@@ -173,13 +173,13 @@
 										<i class="fa-solid fa-ellipsis-v"></i>
 									</button>
 									<div class="table-inline-menu dropdown-menu dropdown-menu-right hide-on-fullscreen-card hide-when-embedded">
-										<a class="dropdown-item add-to-mealplan-button"
+										<a class="dropdown-item add-to-mealplan-button @if(!GROCY_FEATURE_FLAG_RECIPES_MEALPLAN) d-none @endif"
 											type="button"
 											href="#"
 											data-recipe-id="{{ $recipe->id }}">
 											<span class="dropdown-item-text">{{ $__t('Add to meal plan') }}</span>
 										</a>
-										<a class="dropdown-item recipe-delete"
+										<a class="dropdown-item recipe-delete-button"
 											type="button"
 											href="#"
 											data-recipe-id="{{ $recipe->id }}"
@@ -271,7 +271,13 @@
 									<span class="timeago-contextual">@if(FindObjectInArrayByPropertyValue($recipesResolved, 'recipe_id', $recipe->id)->need_fulfilled == 1){{ $__t('Enough in stock') }}@elseif(FindObjectInArrayByPropertyValue($recipesResolved, 'recipe_id', $recipe->id)->need_fulfilled_with_shopping_list == 1){{ $__n(FindObjectInArrayByPropertyValue($recipesResolved, 'recipe_id', $recipe->id)->missing_products_count, 'Not enough in stock, %s ingredient missing but already on the shopping list', 'Not enough in stock, %s ingredients missing but already on the shopping list') }}@else{{ $__n(FindObjectInArrayByPropertyValue($recipesResolved, 'recipe_id', $recipe->id)->missing_products_count, 'Not enough in stock, %s ingredient missing', 'Not enough in stock, %s ingredients missing') }}@endif</span>
 								</p>
 								<p class="card-text mt-2">
-									<a class="btn btn-xs btn-outline-danger hide-when-embedded hide-on-fullscreen-card recipe-delete"
+									<a class="btn btn-outline-info btn-xs hide-when-embedded hide-on-fullscreen-card recipe-edit-button"
+										href="{{ $U('/recipe/') }}{{ $recipe->id }}"
+										data-toggle="tooltip"
+										title="{{ $__t('Edit this item') }}">
+										<i class="fa-solid fa-edit"></i>
+									</a>
+									<a class="btn btn-xs btn-outline-danger hide-when-embedded hide-on-fullscreen-card recipe-delete-button"
 										href="#"
 										data-recipe-id="{{ $recipe->id }}"
 										data-recipe-name="{{ $recipe->name }}"
@@ -279,11 +285,12 @@
 										title="{{ $__t('Delete this item') }}">
 										<i class="fa-solid fa-trash"></i>
 									</a>
-									<a class="btn btn-outline-info btn-xs hide-when-embedded hide-on-fullscreen-card recipe-edit-button"
-										href="{{ $U('/recipe/') }}{{ $recipe->id }}"
+									<a class="btn btn-xs btn-outline-primary hide-when-embedded hide-on-fullscreen-card add-to-mealplan-button ml-3 @if(!GROCY_FEATURE_FLAG_RECIPES_MEALPLAN) d-none @endif"
+										href="#"
+										data-recipe-id="{{ $recipe->id }}"
 										data-toggle="tooltip"
-										title="{{ $__t('Edit this item') }}">
-										<i class="fa-solid fa-edit"></i>
+										title="{{ $__t('Add to meal plan') }}">
+										<i class="fa-solid fa-paper-plane"></i>
 									</a>
 								</p>
 							</div>

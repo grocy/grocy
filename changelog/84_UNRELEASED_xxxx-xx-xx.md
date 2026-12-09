@@ -21,6 +21,7 @@
 
 ### Recipes
 
+- The recipe gallery view now also has a button per recipe to quickly add it to the meal plan
 - Optimized that when an ingredient has a "Variable amount" set, it's now consistently displayed without an additional unit everywhere
 
 ### Meal plan
