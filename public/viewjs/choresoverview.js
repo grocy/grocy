@@ -196,7 +196,7 @@ $(document).on('click', '.track-chore-button', function (e)
 				function (xhr)
 				{
 					Grocy.FrontendHelpers.EndUiBusy();
-					Grocy.FrontendHelpers.ShowGenericError('Error while saving, probably this item already exists', xhr.response);
+					Grocy.FrontendHelpers.ShowGenericError('A backend (API) error occured (this item likely already exists)', xhr.response);
 				}
 			);
 		},
@@ -341,7 +341,7 @@ $("#reschedule-chore-save-button").on("click", function (e)
 		},
 		function (xhr)
 		{
-			Grocy.FrontendHelpers.ShowGenericError('Error while saving, probably this item already exists', xhr.response);
+			Grocy.FrontendHelpers.ShowGenericError('A backend (API) error occured (this item likely already exists)', xhr.response);
 		}
 	);
 });
@@ -366,7 +366,7 @@ $("#reschedule-chore-clear-button").on("click", function (e)
 		},
 		function (xhr)
 		{
-			Grocy.FrontendHelpers.ShowGenericError('Error while saving, probably this item already exists', xhr.response);
+			Grocy.FrontendHelpers.ShowGenericError('A backend (API) error occured (this item likely already exists)', xhr.response);
 		}
 	);
 });

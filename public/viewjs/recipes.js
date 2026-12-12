@@ -181,7 +181,7 @@ $(".recipe-copy").on('click', function (e)
 		},
 		function (xhr)
 		{
-			Grocy.FrontendHelpers.ShowGenericError('Error while saving, probably this item already exists', xhr.response);
+			Grocy.FrontendHelpers.ShowGenericError('A backend (API) error occured (this item likely already exists)', xhr.response);
 		}
 	);
 });
@@ -487,7 +487,7 @@ $('#save-add-to-mealplan-button').on('click', function (e)
 		},
 		function (xhr)
 		{
-			Grocy.FrontendHelpers.ShowGenericError('Error while saving, probably this item already exists', xhr.response);
+			Grocy.FrontendHelpers.ShowGenericError('A backend (API) error occured (this item likely already exists)', xhr.response);
 		}
 	);
 });

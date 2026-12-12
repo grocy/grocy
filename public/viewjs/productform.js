@@ -42,7 +42,7 @@
 				(xhr) =>
 				{
 					Grocy.FrontendHelpers.EndUiBusy("product-form");
-					Grocy.FrontendHelpers.ShowGenericError('Error while saving, probably this item already exists', xhr.response);
+					Grocy.FrontendHelpers.ShowGenericError('A backend (API) error occured (this item likely already exists)', xhr.response);
 				}
 			);
 		}
@@ -107,7 +107,7 @@ $('.save-product-button').on('click', function (e)
 			(xhr) =>
 			{
 				Grocy.FrontendHelpers.EndUiBusy("product-form");
-				Grocy.FrontendHelpers.ShowGenericError('Error while saving, probably this item already exists', xhr.response);
+				Grocy.FrontendHelpers.ShowGenericError('A backend (API) error occured (this item likely already exists)', xhr.response);
 			});
 		return;
 	}
@@ -124,7 +124,7 @@ $('.save-product-button').on('click', function (e)
 			function (xhr)
 			{
 				Grocy.FrontendHelpers.EndUiBusy("product-form");
-				Grocy.FrontendHelpers.ShowGenericError('Error while saving, probably this item already exists', xhr.response);
+				Grocy.FrontendHelpers.ShowGenericError('A backend (API) error occured (this item likely already exists)', xhr.response);
 			}
 		);
 	}
@@ -134,7 +134,7 @@ $('.save-product-button').on('click', function (e)
 		function (xhr)
 		{
 			Grocy.FrontendHelpers.EndUiBusy("product-form");
-			Grocy.FrontendHelpers.ShowGenericError('Error while saving, probably this item already exists', xhr.response);
+			Grocy.FrontendHelpers.ShowGenericError('A backend (API) error occured (this item likely already exists)', xhr.response);
 		}
 	);
 });

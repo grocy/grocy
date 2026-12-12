@@ -1,4 +1,4 @@
-﻿$('#save-userfield-button').on('click', function(e)
+﻿$('#save-userfield-button').on('click', function (e)
 {
 	e.preventDefault();
 
@@ -24,7 +24,7 @@
 	if (Grocy.EditMode === 'create')
 	{
 		Grocy.Api.Post('objects/userfields', jsonData,
-			function(result)
+			function (result)
 			{
 				if (GetUriParam("embedded") !== undefined)
 				{
@@ -35,17 +35,17 @@
 					window.location.href = redirectUrl;
 				}
 			},
-			function(xhr)
+			function (xhr)
 			{
 				Grocy.FrontendHelpers.EndUiBusy("userfield-form");
-				Grocy.FrontendHelpers.ShowGenericError('Error while saving, probably this item already exists', xhr.response);
+				Grocy.FrontendHelpers.ShowGenericError('A backend (API) error occured (this item likely already exists)', xhr.response);
 			}
 		);
 	}
 	else
 	{
 		Grocy.Api.Put('objects/userfields/' + Grocy.EditObjectId, jsonData,
-			function(result)
+			function (result)
 			{
 				if (GetUriParam("embedded") !== undefined)
 				{
@@ -56,26 +56,26 @@
 					window.location.href = redirectUrl;
 				}
 			},
-			function(xhr)
+			function (xhr)
 			{
 				Grocy.FrontendHelpers.EndUiBusy("userfield-form");
-				Grocy.FrontendHelpers.ShowGenericError('Error while saving, probably this item already exists', xhr.response);
+				Grocy.FrontendHelpers.ShowGenericError('A backend (API) error occured (this item likely already exists)', xhr.response);
 			}
 		);
 	}
 });
 
-$('#userfield-form input').keyup(function(event)
+$('#userfield-form input').keyup(function (event)
 {
 	Grocy.FrontendHelpers.ValidateForm('userfield-form');
 });
 
-$('#userfield-form select').change(function(event)
+$('#userfield-form select').change(function (event)
 {
 	Grocy.FrontendHelpers.ValidateForm('userfield-form');
 });
 
-$('#userfield-form input').keydown(function(event)
+$('#userfield-form input').keydown(function (event)
 {
 	if (event.keyCode === 13) // Enter
 	{
@@ -92,7 +92,7 @@ $('#userfield-form input').keydown(function(event)
 	}
 });
 
-$("#type").on("change", function(e)
+$("#type").on("change", function (e)
 {
 	var value = $(this).val();
 
@@ -115,14 +115,14 @@ if (GetUriParam("entity"))
 {
 	$("#entity").val(GetUriParam("entity"));
 	$("#entity").trigger("change");
-	setTimeout(function()
+	setTimeout(function ()
 	{
 		$('#name').focus();
 	}, Grocy.FormFocusDelay);
 }
 else
 {
-	setTimeout(function()
+	setTimeout(function ()
 	{
 		$('#entity').focus();
 	}, Grocy.FormFocusDelay);

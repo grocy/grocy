@@ -1,4 +1,4 @@
-﻿$('#save-userentity-button').on('click', function(e)
+﻿$('#save-userentity-button').on('click', function (e)
 {
 	e.preventDefault();
 
@@ -20,7 +20,7 @@
 	if (Grocy.EditMode === 'create')
 	{
 		Grocy.Api.Post('objects/userentities', jsonData,
-			function(result)
+			function (result)
 			{
 				if (GetUriParam("embedded") !== undefined)
 				{
@@ -31,17 +31,17 @@
 					window.location.href = redirectUrl;
 				}
 			},
-			function(xhr)
+			function (xhr)
 			{
 				Grocy.FrontendHelpers.EndUiBusy("userentity-form");
-				Grocy.FrontendHelpers.ShowGenericError('Error while saving, probably this item already exists', xhr.response);
+				Grocy.FrontendHelpers.ShowGenericError('A backend (API) error occured (this item likely already exists)', xhr.response);
 			}
 		);
 	}
 	else
 	{
 		Grocy.Api.Put('objects/userentities/' + Grocy.EditObjectId, jsonData,
-			function(result)
+			function (result)
 			{
 				if (GetUriParam("embedded") !== undefined)
 				{
@@ -52,26 +52,26 @@
 					window.location.href = redirectUrl;
 				}
 			},
-			function(xhr)
+			function (xhr)
 			{
 				Grocy.FrontendHelpers.EndUiBusy("userentity-form");
-				Grocy.FrontendHelpers.ShowGenericError('Error while saving, probably this item already exists', xhr.response);
+				Grocy.FrontendHelpers.ShowGenericError('A backend (API) error occured (this item likely already exists)', xhr.response);
 			}
 		);
 	}
 });
 
-$('#userentity-form input').keyup(function(event)
+$('#userentity-form input').keyup(function (event)
 {
 	Grocy.FrontendHelpers.ValidateForm('userentity-form');
 });
 
-$('#userentity-form select').change(function(event)
+$('#userentity-form select').change(function (event)
 {
 	Grocy.FrontendHelpers.ValidateForm('userentity-form');
 });
 
-$('#userentity-form input').keydown(function(event)
+$('#userentity-form input').keydown(function (event)
 {
 	if (event.keyCode === 13) // Enter
 	{
@@ -88,7 +88,7 @@ $('#userentity-form input').keydown(function(event)
 	}
 });
 
-$("#show_in_sidebar_menu").on("click", function()
+$("#show_in_sidebar_menu").on("click", function ()
 {
 	if (this.checked)
 	{
@@ -101,7 +101,7 @@ $("#show_in_sidebar_menu").on("click", function()
 });
 
 Grocy.FrontendHelpers.ValidateForm('userentity-form');
-setTimeout(function()
+setTimeout(function ()
 {
 	$('#name').focus();
 }, Grocy.FormFocusDelay);

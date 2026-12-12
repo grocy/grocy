@@ -85,7 +85,7 @@ Grocy.Components.UserfieldsForm.Save = function (success, error)
 								},
 								function (xhr)
 								{
-									Grocy.FrontendHelpers.ShowGenericError('Error while saving, probably this item already exists', xhr.response);
+									Grocy.FrontendHelpers.ShowGenericError('A backend (API) error occured (this item likely already exists)', xhr.response);
 									if (error && index === editedUserfieldInputs.length - 1) // Last item
 									{
 										error();
@@ -95,7 +95,7 @@ Grocy.Components.UserfieldsForm.Save = function (success, error)
 						},
 						function (xhr)
 						{
-							Grocy.FrontendHelpers.ShowGenericError('Error while saving, probably this item already exists', xhr.response);
+							Grocy.FrontendHelpers.ShowGenericError('A backend (API) error occured (this item likely already exists)', xhr.response);
 							if (error && index === editedUserfieldInputs.length - 1) // Last item
 							{
 								error();
@@ -115,7 +115,7 @@ Grocy.Components.UserfieldsForm.Save = function (success, error)
 						},
 						function (xhr)
 						{
-							Grocy.FrontendHelpers.ShowGenericError('Error while saving, probably this item already exists', xhr.response);
+							Grocy.FrontendHelpers.ShowGenericError('A backend (API) error occured (this item likely already exists)', xhr.response);
 							if (error && index === editedUserfieldInputs.length - 1) // Last item
 							{
 								error();
@@ -135,7 +135,7 @@ Grocy.Components.UserfieldsForm.Save = function (success, error)
 						},
 						function (xhr)
 						{
-							Grocy.FrontendHelpers.ShowGenericError('Error while saving, probably this item already exists', xhr.response);
+							Grocy.FrontendHelpers.ShowGenericError('A backend (API) error occured (this item likely already exists)', xhr.response);
 							if (error && index === editedUserfieldInputs.length - 1) // Last item
 							{
 								error();

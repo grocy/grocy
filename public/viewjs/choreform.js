@@ -1,4 +1,4 @@
-﻿$('#save-chore-button').on('click', function(e)
+﻿$('#save-chore-button').on('click', function (e)
 {
 	e.preventDefault();
 
@@ -25,17 +25,17 @@
 	if (Grocy.EditMode === 'create')
 	{
 		Grocy.Api.Post('objects/chores', jsonData,
-			function(result)
+			function (result)
 			{
 				Grocy.EditObjectId = result.created_object_id;
-				Grocy.Components.UserfieldsForm.Save(function()
+				Grocy.Components.UserfieldsForm.Save(function ()
 				{
 					Grocy.Api.Post('chores/executions/calculate-next-assignments', { "chore_id": Grocy.EditObjectId },
-						function(result)
+						function (result)
 						{
 							window.location.href = U('/chores');
 						},
-						function(xhr)
+						function (xhr)
 						{
 							Grocy.FrontendHelpers.EndUiBusy();
 							console.error(xhr);
@@ -43,26 +43,26 @@
 					);
 				});
 			},
-			function(xhr)
+			function (xhr)
 			{
 				Grocy.FrontendHelpers.EndUiBusy("chore-form");
-				Grocy.FrontendHelpers.ShowGenericError('Error while saving, probably this item already exists', xhr.response);
+				Grocy.FrontendHelpers.ShowGenericError('A backend (API) error occured (this item likely already exists)', xhr.response);
 			}
 		);
 	}
 	else
 	{
 		Grocy.Api.Put('objects/chores/' + Grocy.EditObjectId, jsonData,
-			function(result)
+			function (result)
 			{
-				Grocy.Components.UserfieldsForm.Save(function()
+				Grocy.Components.UserfieldsForm.Save(function ()
 				{
 					Grocy.Api.Post('chores/executions/calculate-next-assignments', { "chore_id": Grocy.EditObjectId },
-						function(result)
+						function (result)
 						{
 							window.location.href = U('/chores');
 						},
-						function(xhr)
+						function (xhr)
 						{
 							Grocy.FrontendHelpers.EndUiBusy();
 							console.error(xhr);
@@ -70,21 +70,21 @@
 					);
 				});
 			},
-			function(xhr)
+			function (xhr)
 			{
 				Grocy.FrontendHelpers.EndUiBusy("chore-form");
-				Grocy.FrontendHelpers.ShowGenericError('Error while saving, probably this item already exists', xhr.response);
+				Grocy.FrontendHelpers.ShowGenericError('A backend (API) error occured (this item likely already exists)', xhr.response);
 			}
 		);
 	}
 });
 
-$('#chore-form input').keyup(function(event)
+$('#chore-form input').keyup(function (event)
 {
 	Grocy.FrontendHelpers.ValidateForm('chore-form');
 });
 
-$('#chore-form input').keydown(function(event)
+$('#chore-form input').keydown(function (event)
 {
 	if (event.keyCode === 13) // Enter
 	{
@@ -112,7 +112,7 @@ for (var i = 0; i < checkboxValues.length; i++)
 
 Grocy.Components.UserfieldsForm.Load();
 Grocy.FrontendHelpers.ValidateForm('chore-form');
-setTimeout(function()
+setTimeout(function ()
 {
 	$('#name').focus();
 }, Grocy.FormFocusDelay);
@@ -120,21 +120,21 @@ setTimeout(function()
 if (Grocy.EditMode == "edit")
 {
 	Grocy.Api.Get('objects/chores_log?limit=1&query[]=chore_id=' + Grocy.EditObjectId,
-		function(journalEntries)
+		function (journalEntries)
 		{
 			if (journalEntries.length > 0)
 			{
 				$(".datetimepicker-input").attr("disabled", "");
 			}
 		},
-		function(xhr)
+		function (xhr)
 		{
 			console.error(xhr);
 		}
 	);
 }
 
-setTimeout(function()
+setTimeout(function ()
 {
 	$(".input-group-chore-period-type").trigger("change");
 	$(".input-group-chore-assignment-type").trigger("change");
@@ -146,7 +146,7 @@ setTimeout(function()
 	Grocy.Components.ProductPicker.GetPicker().trigger('change');
 }, Grocy.FormFocusDelay);
 
-$('.input-group-chore-period-type').on('change keyup', function(e)
+$('.input-group-chore-period-type').on('change keyup', function (e)
 {
 	var periodType = $('#period_type').val();
 	var periodDays = $('#period_days').val();
@@ -174,7 +174,7 @@ $('.input-group-chore-period-type').on('change keyup', function(e)
 	else if (periodType === 'weekly')
 	{
 		$('#chore-schedule-info').text(__n(periodInterval, "This means the next execution of this chore is scheduled every week on the selected weekdays", "This means the next execution of this chore is scheduled every %s weeks on the selected weekdays"));
-		$("#period_config").val($(".period-type-weekly input:checkbox:checked").map(function() { return this.value; }).get().join(","));
+		$("#period_config").val($(".period-type-weekly input:checkbox:checked").map(function () { return this.value; }).get().join(","));
 		$("#period_days").val(1);
 	}
 	else if (periodType === 'monthly')
@@ -199,7 +199,7 @@ $('.input-group-chore-period-type').on('change keyup', function(e)
 	Grocy.FrontendHelpers.ValidateForm('chore-form');
 });
 
-$('.input-group-chore-assignment-type').on('change', function(e)
+$('.input-group-chore-assignment-type').on('change', function (e)
 {
 	var assignmentType = $('#assignment_type').val();
 
@@ -233,7 +233,7 @@ $('.input-group-chore-assignment-type').on('change', function(e)
 	Grocy.FrontendHelpers.ValidateForm('chore-form');
 });
 
-$("#consume_product_on_execution").on("click", function()
+$("#consume_product_on_execution").on("click", function ()
 {
 	if (this.checked)
 	{
@@ -249,18 +249,18 @@ $("#consume_product_on_execution").on("click", function()
 	Grocy.FrontendHelpers.ValidateForm("chore-form");
 });
 
-Grocy.Components.ProductPicker.GetPicker().on('change', function(e)
+Grocy.Components.ProductPicker.GetPicker().on('change', function (e)
 {
 	var productId = $(e.target).val();
 
 	if (productId)
 	{
 		Grocy.Api.Get('stock/products/' + productId,
-			function(productDetails)
+			function (productDetails)
 			{
 				$('#amount_qu_unit').text(productDetails.quantity_unit_stock.name);
 			},
-			function(xhr)
+			function (xhr)
 			{
 				console.error(xhr);
 			}
@@ -268,12 +268,12 @@ Grocy.Components.ProductPicker.GetPicker().on('change', function(e)
 	}
 });
 
-$(document).on('click', '.chore-grocycode-label-print', function(e)
+$(document).on('click', '.chore-grocycode-label-print', function (e)
 {
 	e.preventDefault();
 
 	var choreId = $(e.currentTarget).attr('data-chore-id');
-	Grocy.Api.Get('chores/' + choreId + '/printlabel', function(labelData)
+	Grocy.Api.Get('chores/' + choreId + '/printlabel', function (labelData)
 	{
 		if (Grocy.Webhooks.labelprinter !== undefined)
 		{

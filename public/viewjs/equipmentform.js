@@ -1,4 +1,4 @@
-﻿$('#save-equipment-button').on('click', function(e)
+﻿$('#save-equipment-button').on('click', function (e)
 {
 	e.preventDefault();
 
@@ -28,22 +28,22 @@
 	if (Grocy.EditMode === 'create')
 	{
 		Grocy.Api.Post('objects/equipment', jsonData,
-			function(result)
+			function (result)
 			{
 				Grocy.EditObjectId = result.created_object_id;
-				Grocy.Components.UserfieldsForm.Save(function()
+				Grocy.Components.UserfieldsForm.Save(function ()
 				{
 					if (jsonData.hasOwnProperty("instruction_manual_file_name") && !Grocy.DeleteInstructionManualOnSave)
 					{
 						Grocy.Api.UploadFile($("#instruction-manual")[0].files[0], 'equipmentmanuals', jsonData.instruction_manual_file_name,
-							function(result)
+							function (result)
 							{
 								window.location.href = U('/equipment');
 							},
-							function(xhr)
+							function (xhr)
 							{
 								Grocy.FrontendHelpers.EndUiBusy("equipment-form");
-								Grocy.FrontendHelpers.ShowGenericError('Error while saving, probably this item already exists', xhr.response);
+								Grocy.FrontendHelpers.ShowGenericError('A backend (API) error occured (this item likely already exists)', xhr.response);
 							}
 						);
 					}
@@ -53,10 +53,10 @@
 					}
 				});
 			},
-			function(xhr)
+			function (xhr)
 			{
 				Grocy.FrontendHelpers.EndUiBusy("equipment-form");
-				Grocy.FrontendHelpers.ShowGenericError('Error while saving, probably this item already exists', xhr.response);
+				Grocy.FrontendHelpers.ShowGenericError('A backend (API) error occured (this item likely already exists)', xhr.response);
 			}
 		);
 	}
@@ -65,34 +65,34 @@
 		if (Grocy.DeleteInstructionManualOnSave)
 		{
 			Grocy.Api.DeleteFile(Grocy.InstructionManualFileNameName, 'equipmentmanuals',
-				function(result)
+				function (result)
 				{
 					// Nothing to do
 				},
-				function(xhr)
+				function (xhr)
 				{
 					Grocy.FrontendHelpers.EndUiBusy("equipment-form");
-					Grocy.FrontendHelpers.ShowGenericError('Error while saving, probably this item already exists', xhr.response);
+					Grocy.FrontendHelpers.ShowGenericError('A backend (API) error occured (this item likely already exists)', xhr.response);
 				}
 			);
 		};
 
 		Grocy.Api.Put('objects/equipment/' + Grocy.EditObjectId, jsonData,
-			function(result)
+			function (result)
 			{
-				Grocy.Components.UserfieldsForm.Save(function()
+				Grocy.Components.UserfieldsForm.Save(function ()
 				{
 					if (jsonData.hasOwnProperty("instruction_manual_file_name") && !Grocy.DeleteInstructionManualOnSave)
 					{
 						Grocy.Api.UploadFile($("#instruction-manual")[0].files[0], 'equipmentmanuals', jsonData.instruction_manual_file_name,
-							function(result)
+							function (result)
 							{
 								window.location.href = U('/equipment');
 							},
-							function(xhr)
+							function (xhr)
 							{
 								Grocy.FrontendHelpers.EndUiBusy("equipment-form");
-								Grocy.FrontendHelpers.ShowGenericError('Error while saving, probably this item already exists', xhr.response);
+								Grocy.FrontendHelpers.ShowGenericError('A backend (API) error occured (this item likely already exists)', xhr.response);
 							}
 						);
 					}
@@ -102,21 +102,21 @@
 					}
 				});
 			},
-			function(xhr)
+			function (xhr)
 			{
 				Grocy.FrontendHelpers.EndUiBusy("equipment-form");
-				Grocy.FrontendHelpers.ShowGenericError('Error while saving, probably this item already exists', xhr.response);
+				Grocy.FrontendHelpers.ShowGenericError('A backend (API) error occured (this item likely already exists)', xhr.response);
 			}
 		);
 	}
 });
 
-$('#equipment-form input').keyup(function(event)
+$('#equipment-form input').keyup(function (event)
 {
 	Grocy.FrontendHelpers.ValidateForm('equipment-form');
 });
 
-$('#equipment-form input').keydown(function(event)
+$('#equipment-form input').keydown(function (event)
 {
 	if (event.keyCode === 13) // Enter
 	{
@@ -134,7 +134,7 @@ $('#equipment-form input').keydown(function(event)
 });
 
 Grocy.DeleteInstructionManualOnSave = false;
-$('#delete-current-instruction-manual-button').on('click', function(e)
+$('#delete-current-instruction-manual-button').on('click', function (e)
 {
 	Grocy.DeleteInstructionManualOnSave = true;
 	$("#current-equipment-instruction-manual").addClass("d-none");
@@ -147,12 +147,12 @@ ResizeResponsiveEmbeds();
 
 Grocy.Components.UserfieldsForm.Load();
 Grocy.FrontendHelpers.ValidateForm('equipment-form');
-setTimeout(function()
+setTimeout(function ()
 {
 	$('#name').focus();
 }, Grocy.FormFocusDelay);
 
-$("#instruction-manual").on("change", function(e)
+$("#instruction-manual").on("change", function (e)
 {
 	$("#instruction-manual-label").removeClass("d-none");
 	$("#instruction-manual-label-none").addClass("d-none");

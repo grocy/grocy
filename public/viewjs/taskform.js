@@ -1,4 +1,4 @@
-﻿$('.save-task-button').on('click', function(e)
+﻿$('.save-task-button').on('click', function (e)
 {
 	e.preventDefault();
 
@@ -24,10 +24,10 @@
 		var addAnother = $(e.currentTarget).hasClass("add-another");
 
 		Grocy.Api.Post('objects/tasks', jsonData,
-			function(result)
+			function (result)
 			{
 				Grocy.EditObjectId = result.created_object_id;
-				Grocy.Components.UserfieldsForm.Save(function()
+				Grocy.Components.UserfieldsForm.Save(function ()
 				{
 					if (GetUriParam("embedded") !== undefined)
 					{
@@ -53,19 +53,19 @@
 					}
 				});
 			},
-			function(xhr)
+			function (xhr)
 			{
 				Grocy.FrontendHelpers.EndUiBusy("task-form");
-				Grocy.FrontendHelpers.ShowGenericError('Error while saving, probably this item already exists', xhr.response);
+				Grocy.FrontendHelpers.ShowGenericError('A backend (API) error occured (this item likely already exists)', xhr.response);
 			}
 		);
 	}
 	else
 	{
 		Grocy.Api.Put('objects/tasks/' + Grocy.EditObjectId, jsonData,
-			function(result)
+			function (result)
 			{
-				Grocy.Components.UserfieldsForm.Save(function()
+				Grocy.Components.UserfieldsForm.Save(function ()
 				{
 					if (GetUriParam("embedded") !== undefined)
 					{
@@ -77,21 +77,21 @@
 					}
 				});
 			},
-			function(xhr)
+			function (xhr)
 			{
 				Grocy.FrontendHelpers.EndUiBusy("task-form");
-				Grocy.FrontendHelpers.ShowGenericError('Error while saving, probably this item already exists', xhr.response);
+				Grocy.FrontendHelpers.ShowGenericError('A backend (API) error occured (this item likely already exists)', xhr.response);
 			}
 		);
 	}
 });
 
-$('#task-form input').keyup(function(event)
+$('#task-form input').keyup(function (event)
 {
 	Grocy.FrontendHelpers.ValidateForm('task-form');
 });
 
-$('#task-form input').keydown(function(event)
+$('#task-form input').keydown(function (event)
 {
 	if (event.keyCode === 13) // Enter
 	{
@@ -109,7 +109,7 @@ $('#task-form input').keydown(function(event)
 });
 
 Grocy.Components.UserfieldsForm.Load();
-setTimeout(function()
+setTimeout(function ()
 {
 	$('#name').focus();
 }, Grocy.FormFocusDelay);

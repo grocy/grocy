@@ -1,4 +1,4 @@
-﻿$('#save-shopping-location-button').on('click', function(e)
+﻿$('#save-shopping-location-button').on('click', function (e)
 {
 	e.preventDefault();
 
@@ -18,10 +18,10 @@
 	if (Grocy.EditMode === 'create')
 	{
 		Grocy.Api.Post('objects/shopping_locations', jsonData,
-			function(result)
+			function (result)
 			{
 				Grocy.EditObjectId = result.created_object_id;
-				Grocy.Components.UserfieldsForm.Save(function()
+				Grocy.Components.UserfieldsForm.Save(function ()
 				{
 					if (GetUriParam("embedded") !== undefined)
 					{
@@ -33,19 +33,19 @@
 					}
 				});
 			},
-			function(xhr)
+			function (xhr)
 			{
 				Grocy.FrontendHelpers.EndUiBusy("shoppinglocation-form");
-				Grocy.FrontendHelpers.ShowGenericError('Error while saving, probably this item already exists', xhr.response);
+				Grocy.FrontendHelpers.ShowGenericError('A backend (API) error occured (this item likely already exists)', xhr.response);
 			}
 		);
 	}
 	else
 	{
 		Grocy.Api.Put('objects/shopping_locations/' + Grocy.EditObjectId, jsonData,
-			function(result)
+			function (result)
 			{
-				Grocy.Components.UserfieldsForm.Save(function()
+				Grocy.Components.UserfieldsForm.Save(function ()
 				{
 					if (GetUriParam("embedded") !== undefined)
 					{
@@ -57,21 +57,21 @@
 					}
 				});
 			},
-			function(xhr)
+			function (xhr)
 			{
 				Grocy.FrontendHelpers.EndUiBusy("shoppinglocation-form");
-				Grocy.FrontendHelpers.ShowGenericError('Error while saving, probably this item already exists', xhr.response);
+				Grocy.FrontendHelpers.ShowGenericError('A backend (API) error occured (this item likely already exists)', xhr.response);
 			}
 		);
 	}
 });
 
-$('#shoppinglocation-form input').keyup(function(event)
+$('#shoppinglocation-form input').keyup(function (event)
 {
 	Grocy.FrontendHelpers.ValidateForm('shoppinglocation-form');
 });
 
-$('#shoppinglocation-form input').keydown(function(event)
+$('#shoppinglocation-form input').keydown(function (event)
 {
 	if (event.keyCode === 13) // Enter
 	{
@@ -89,7 +89,7 @@ $('#shoppinglocation-form input').keydown(function(event)
 });
 
 Grocy.Components.UserfieldsForm.Load();
-setTimeout(function()
+setTimeout(function ()
 {
 	$('#name').focus();
 }, Grocy.FormFocusDelay);

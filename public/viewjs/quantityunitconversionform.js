@@ -1,4 +1,4 @@
-﻿$('#save-quconversion-button').on('click', function(e)
+﻿$('#save-quconversion-button').on('click', function (e)
 {
 	e.preventDefault();
 
@@ -19,10 +19,10 @@
 	if (Grocy.EditMode === 'create')
 	{
 		Grocy.Api.Post('objects/quantity_unit_conversions', jsonData,
-			function(result)
+			function (result)
 			{
 				Grocy.EditObjectId = result.created_object_id;
-				Grocy.Components.UserfieldsForm.Save(function()
+				Grocy.Components.UserfieldsForm.Save(function ()
 				{
 					if (typeof GetUriParam("qu-unit") !== "undefined")
 					{
@@ -42,19 +42,19 @@
 					}
 				});
 			},
-			function(xhr)
+			function (xhr)
 			{
 				Grocy.FrontendHelpers.EndUiBusy("quconversion-form");
-				Grocy.FrontendHelpers.ShowGenericError('Error while saving, probably this item already exists', xhr.response);
+				Grocy.FrontendHelpers.ShowGenericError('A backend (API) error occured (this item likely already exists)', xhr.response);
 			}
 		);
 	}
 	else
 	{
 		Grocy.Api.Put('objects/quantity_unit_conversions/' + Grocy.EditObjectId, jsonData,
-			function(result)
+			function (result)
 			{
-				Grocy.Components.UserfieldsForm.Save(function()
+				Grocy.Components.UserfieldsForm.Save(function ()
 				{
 					if (typeof GetUriParam("qu-unit") !== "undefined")
 					{
@@ -74,22 +74,22 @@
 					}
 				});
 			},
-			function(xhr)
+			function (xhr)
 			{
 				Grocy.FrontendHelpers.EndUiBusy("quconversion-form");
-				Grocy.FrontendHelpers.ShowGenericError('Error while saving, probably this item already exists', xhr.response);
+				Grocy.FrontendHelpers.ShowGenericError('A backend (API) error occured (this item likely already exists)', xhr.response);
 			}
 		);
 	}
 });
 
-$('#quconversion-form input').keyup(function(event)
+$('#quconversion-form input').keyup(function (event)
 {
 	$('.input-group-qu').trigger('change');
 	Grocy.FrontendHelpers.ValidateForm('quconversion-form');
 });
 
-$('#quconversion-form input').keydown(function(event)
+$('#quconversion-form input').keydown(function (event)
 {
 	if (event.keyCode === 13) // Enter
 	{
@@ -106,7 +106,7 @@ $('#quconversion-form input').keydown(function(event)
 	}
 });
 
-$('.input-group-qu').on('change', function(e)
+$('.input-group-qu').on('change', function (e)
 {
 	var fromQuId = $("#from_qu_id").val();
 	var toQuId = $("#to_qu_id").val();
@@ -142,7 +142,7 @@ $('.input-group-qu').on('change', function(e)
 Grocy.Components.UserfieldsForm.Load();
 $('.input-group-qu').trigger('change');
 Grocy.FrontendHelpers.ValidateForm('quconversion-form');
-setTimeout(function()
+setTimeout(function ()
 {
 	$('#from_qu_id').focus();
 }, Grocy.FormFocusDelay);

@@ -1,4 +1,4 @@
-﻿$('#save-mealplansection-button').on('click', function(e)
+﻿$('#save-mealplansection-button').on('click', function (e)
 {
 	e.preventDefault();
 
@@ -13,7 +13,7 @@
 	if (Grocy.EditMode === 'create')
 	{
 		Grocy.Api.Post('objects/meal_plan_sections', jsonData,
-			function(result)
+			function (result)
 			{
 				if (GetUriParam("embedded") !== undefined)
 				{
@@ -24,17 +24,17 @@
 					window.location.href = U('/mealplansections');
 				}
 			},
-			function(xhr)
+			function (xhr)
 			{
 				Grocy.FrontendHelpers.EndUiBusy("mealplansection-form");
-				Grocy.FrontendHelpers.ShowGenericError('Error while saving, probably this item already exists', xhr.response);
+				Grocy.FrontendHelpers.ShowGenericError('A backend (API) error occured (this item likely already exists)', xhr.response);
 			}
 		);
 	}
 	else
 	{
 		Grocy.Api.Put('objects/meal_plan_sections/' + Grocy.EditObjectId, jsonData,
-			function(result)
+			function (result)
 			{
 				if (GetUriParam("embedded") !== undefined)
 				{
@@ -45,21 +45,21 @@
 					window.location.href = U('/mealplansections');
 				}
 			},
-			function(xhr)
+			function (xhr)
 			{
 				Grocy.FrontendHelpers.EndUiBusy("mealplansection-form");
-				Grocy.FrontendHelpers.ShowGenericError('Error while saving, probably this item already exists', xhr.response);
+				Grocy.FrontendHelpers.ShowGenericError('A backend (API) error occured (this item likely already exists)', xhr.response);
 			}
 		);
 	}
 });
 
-$('#mealplansection-form input').keyup(function(event)
+$('#mealplansection-form input').keyup(function (event)
 {
 	Grocy.FrontendHelpers.ValidateForm('mealplansection-form');
 });
 
-$('#mealplansection-form input').keydown(function(event)
+$('#mealplansection-form input').keydown(function (event)
 {
 	if (event.keyCode === 13) // Enter
 	{
@@ -77,7 +77,7 @@ $('#mealplansection-form input').keydown(function(event)
 });
 
 Grocy.FrontendHelpers.ValidateForm('mealplansection-form');
-setTimeout(function()
+setTimeout(function ()
 {
 	$('#name').focus();
 }, Grocy.FormFocusDelay);

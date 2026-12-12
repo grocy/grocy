@@ -15,7 +15,7 @@
 				(xhr) =>
 				{
 					Grocy.FrontendHelpers.EndUiBusy("recipe-form");
-					Grocy.FrontendHelpers.ShowGenericError('Error while saving, probably this item already exists', xhr.response);
+					Grocy.FrontendHelpers.ShowGenericError('A backend (API) error occured (this item likely already exists)', xhr.response);
 				}
 			);
 		}
@@ -26,7 +26,7 @@
 	});
 }
 
-$('.save-recipe').on('click', function(e)
+$('.save-recipe').on('click', function (e)
 {
 	e.preventDefault();
 
@@ -57,21 +57,21 @@ $('.save-recipe').on('click', function(e)
 		jsonData.picture_file_name = null;
 
 		Grocy.Api.DeleteFile(Grocy.RecipePictureFileName, 'recipepictures',
-			function(result)
+			function (result)
 			{
 				// Nothing to do
 			},
-			function(xhr)
+			function (xhr)
 			{
 				Grocy.FrontendHelpers.EndUiBusy("recipe-form");
-				Grocy.FrontendHelpers.ShowGenericError('Error while saving, probably this item already exists', xhr.response);
+				Grocy.FrontendHelpers.ShowGenericError('A backend (API) error occured (this item likely already exists)', xhr.response);
 			}
 		);
 	}
 
 	Grocy.Api.Put('objects/recipes/' + Grocy.EditObjectId, jsonData,
 		(result) => saveRecipePicture(result, location, jsonData),
-		function(xhr)
+		function (xhr)
 		{
 			Grocy.FrontendHelpers.EndUiBusy("recipe-form");
 			console.error(xhr);
@@ -106,17 +106,17 @@ $('#recipes-includes-table tbody').removeClass("d-none");
 recipesIncludesTables.columns.adjust().draw();
 
 Grocy.FrontendHelpers.ValidateForm('recipe-form');
-setTimeout(function()
+setTimeout(function ()
 {
 	$("#name").focus();
 }, Grocy.FormFocusDelay);
 
-$('#recipe-form input').keyup(function(event)
+$('#recipe-form input').keyup(function (event)
 {
 	Grocy.FrontendHelpers.ValidateForm('recipe-form');
 });
 
-$('#recipe-form input').keydown(function(event)
+$('#recipe-form input').keydown(function (event)
 {
 	if (event.keyCode === 13) // Enter
 	{
@@ -133,7 +133,7 @@ $('#recipe-form input').keydown(function(event)
 	}
 });
 
-$(document).on('click', '.recipe-pos-delete-button', function(e)
+$(document).on('click', '.recipe-pos-delete-button', function (e)
 {
 	var objectName = $(e.currentTarget).attr('data-recipe-pos-name');
 	var objectId = $(e.currentTarget).attr('data-recipe-pos-id');
@@ -151,16 +151,16 @@ $(document).on('click', '.recipe-pos-delete-button', function(e)
 				className: 'btn-danger'
 			}
 		},
-		callback: function(result)
+		callback: function (result)
 		{
 			if (result === true)
 			{
 				Grocy.Api.Delete('objects/recipes_pos/' + objectId, {},
-					function(result)
+					function (result)
 					{
 						window.postMessage(WindowMessageBag("IngredientsChanged"), Grocy.BaseUrl);
 					},
-					function(xhr)
+					function (xhr)
 					{
 						console.error(xhr);
 					}
@@ -170,7 +170,7 @@ $(document).on('click', '.recipe-pos-delete-button', function(e)
 	});
 });
 
-$(document).on('click', '.recipe-include-delete-button', function(e)
+$(document).on('click', '.recipe-include-delete-button', function (e)
 {
 	var objectName = $(e.currentTarget).attr('data-recipe-include-name');
 	var objectId = $(e.currentTarget).attr('data-recipe-include-id');
@@ -188,16 +188,16 @@ $(document).on('click', '.recipe-include-delete-button', function(e)
 				className: 'btn-danger'
 			}
 		},
-		callback: function(result)
+		callback: function (result)
 		{
 			if (result === true)
 			{
 				Grocy.Api.Delete('objects/recipes_nestings/' + objectId, {},
-					function(result)
+					function (result)
 					{
 						window.postMessage(WindowMessageBag("IngredientsChanged"), Grocy.BaseUrl);
 					},
-					function(xhr)
+					function (xhr)
 					{
 						console.error(xhr);
 					}
@@ -207,14 +207,14 @@ $(document).on('click', '.recipe-include-delete-button', function(e)
 	});
 });
 
-$(document).on('click', '.recipe-pos-show-note-button', function(e)
+$(document).on('click', '.recipe-pos-show-note-button', function (e)
 {
 	var note = $(e.currentTarget).attr('data-recipe-pos-note');
 
 	bootbox.alert(note);
 });
 
-$(document).on('click', '.recipe-pos-edit-button', function(e)
+$(document).on('click', '.recipe-pos-edit-button', function (e)
 {
 	e.preventDefault();
 
@@ -230,14 +230,14 @@ $(document).on('click', '.recipe-pos-edit-button', function(e)
 	});
 });
 
-$(document).on('click', '.recipe-include-edit-button', function(e)
+$(document).on('click', '.recipe-include-edit-button', function (e)
 {
 	var id = $(e.currentTarget).attr('data-recipe-include-id');
 	var recipeId = $(e.currentTarget).attr('data-recipe-included-recipe-id');
 	var recipeServings = $(e.currentTarget).attr('data-recipe-included-recipe-servings');
 
 	Grocy.Api.Put('objects/recipes/' + Grocy.EditObjectId, $('#recipe-form').serializeJSON(),
-		function(result)
+		function (result)
 		{
 			$("#recipe-include-editform-title").text(__t("Edit included recipe"));
 			$("#recipe-include-form").data("edit-mode", "edit");
@@ -247,14 +247,14 @@ $(document).on('click', '.recipe-include-edit-button', function(e)
 			$("#recipe-include-editform-modal").modal("show");
 			Grocy.FrontendHelpers.ValidateForm("recipe-include-form");
 		},
-		function(xhr)
+		function (xhr)
 		{
 			console.error(xhr);
 		}
 	);
 });
 
-$("#recipe-pos-add-button").on("click", function(e)
+$("#recipe-pos-add-button").on("click", function (e)
 {
 	e.preventDefault();
 
@@ -267,10 +267,10 @@ $("#recipe-pos-add-button").on("click", function(e)
 	});
 });
 
-$("#recipe-include-add-button").on("click", function(e)
+$("#recipe-include-add-button").on("click", function (e)
 {
 	Grocy.Api.Put('objects/recipes/' + Grocy.EditObjectId, $('#recipe-form').serializeJSON(),
-		function(result)
+		function (result)
 		{
 			$("#recipe-include-editform-title").text(__t("Add included recipe"));
 			$("#recipe-include-form").data("edit-mode", "create");
@@ -279,14 +279,14 @@ $("#recipe-include-add-button").on("click", function(e)
 			$("#recipe-include-editform-modal").modal("show");
 			Grocy.FrontendHelpers.ValidateForm("recipe-include-form");
 		},
-		function(xhr)
+		function (xhr)
 		{
 			console.error(xhr);
 		}
 	);
 });
 
-$('#save-recipe-include-button').on('click', function(e)
+$('#save-recipe-include-button').on('click', function (e)
 {
 	e.preventDefault();
 
@@ -311,32 +311,32 @@ $('#save-recipe-include-button').on('click', function(e)
 	if (editMode === 'create')
 	{
 		Grocy.Api.Post('objects/recipes_nestings', jsonData,
-			function(result)
+			function (result)
 			{
 				window.postMessage(WindowMessageBag("IngredientsChanged"), Grocy.BaseUrl);
 			},
-			function(xhr)
+			function (xhr)
 			{
-				Grocy.FrontendHelpers.ShowGenericError('Error while saving, probably this item already exists', xhr.response);
+				Grocy.FrontendHelpers.ShowGenericError('A backend (API) error occured (this item likely already exists)', xhr.response);
 			}
 		);
 	}
 	else
 	{
 		Grocy.Api.Put('objects/recipes_nestings/' + nestingId, jsonData,
-			function(result)
+			function (result)
 			{
 				window.postMessage(WindowMessageBag("IngredientsChanged"), Grocy.BaseUrl);
 			},
-			function(xhr)
+			function (xhr)
 			{
-				Grocy.FrontendHelpers.ShowGenericError('Error while saving, probably this item already exists', xhr.response);
+				Grocy.FrontendHelpers.ShowGenericError('A backend (API) error occured (this item likely already exists)', xhr.response);
 			}
 		);
 	}
 });
 
-$("#recipe-picture").on("change", function(e)
+$("#recipe-picture").on("change", function (e)
 {
 	$("#recipe-picture-label").removeClass("d-none");
 	$("#recipe-picture-label-none").addClass("d-none");
@@ -346,7 +346,7 @@ $("#recipe-picture").on("change", function(e)
 });
 
 Grocy.DeleteRecipePictureOnSave = false;
-$("#delete-current-recipe-picture-button").on("click", function(e)
+$("#delete-current-recipe-picture-button").on("click", function (e)
 {
 	Grocy.DeleteRecipePictureOnSave = true;
 	$("#current-recipe-picture").addClass("d-none");
@@ -357,18 +357,18 @@ $("#delete-current-recipe-picture-button").on("click", function(e)
 
 Grocy.Components.UserfieldsForm.Load();
 
-$(window).on("message", function(e)
+$(window).on("message", function (e)
 {
 	var data = e.originalEvent.data;
 
 	if (data.Message === "IngredientsChanged")
 	{
 		Grocy.Api.Put('objects/recipes/' + Grocy.EditObjectId, $('#recipe-form').serializeJSON(),
-			function(result)
+			function (result)
 			{
 				window.location.href = U('/recipe/' + Grocy.EditObjectId);
 			},
-			function(xhr)
+			function (xhr)
 			{
 				console.error(xhr);
 			}
@@ -376,12 +376,12 @@ $(window).on("message", function(e)
 	}
 });
 
-$(document).on('click', '.recipe-grocycode-label-print', function(e)
+$(document).on('click', '.recipe-grocycode-label-print', function (e)
 {
 	e.preventDefault();
 
 	var recipeId = $(e.currentTarget).attr('data-recipe-id');
-	Grocy.Api.Get('recipes/' + recipeId + '/printlabel', function(labelData)
+	Grocy.Api.Get('recipes/' + recipeId + '/printlabel', function (labelData)
 	{
 		if (Grocy.Webhooks.labelprinter !== undefined)
 		{

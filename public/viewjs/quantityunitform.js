@@ -1,4 +1,4 @@
-﻿$('.save-quantityunit-button').on('click', function(e)
+﻿$('.save-quantityunit-button').on('click', function (e)
 {
 	e.preventDefault();
 
@@ -27,10 +27,10 @@
 	if (Grocy.EditMode === 'create')
 	{
 		Grocy.Api.Post('objects/quantity_units', jsonData,
-			function(result)
+			function (result)
 			{
 				Grocy.EditObjectId = result.created_object_id;
-				Grocy.Components.UserfieldsForm.Save(function()
+				Grocy.Components.UserfieldsForm.Save(function ()
 				{
 					if (GetUriParam("embedded") !== undefined)
 					{
@@ -54,19 +54,19 @@
 					}
 				});
 			},
-			function(xhr)
+			function (xhr)
 			{
 				Grocy.FrontendHelpers.EndUiBusy("quantityunit-form");
-				Grocy.FrontendHelpers.ShowGenericError('Error while saving, probably this item already exists', xhr.response);
+				Grocy.FrontendHelpers.ShowGenericError('A backend (API) error occured (this item likely already exists)', xhr.response);
 			}
 		);
 	}
 	else
 	{
 		Grocy.Api.Put('objects/quantity_units/' + Grocy.EditObjectId, jsonData,
-			function(result)
+			function (result)
 			{
-				Grocy.Components.UserfieldsForm.Save(function()
+				Grocy.Components.UserfieldsForm.Save(function ()
 				{
 					if (GetUriParam("embedded") !== undefined)
 					{
@@ -90,16 +90,16 @@
 					}
 				});
 			},
-			function(xhr)
+			function (xhr)
 			{
 				Grocy.FrontendHelpers.EndUiBusy("quantityunit-form");
-				Grocy.FrontendHelpers.ShowGenericError('Error while saving, probably this item already exists', xhr.response);
+				Grocy.FrontendHelpers.ShowGenericError('A backend (API) error occured (this item likely already exists)', xhr.response);
 			}
 		);
 	}
 });
 
-$('#quantityunit-form input').keyup(function(event)
+$('#quantityunit-form input').keyup(function (event)
 {
 	if ($("#name").val())
 	{
@@ -122,7 +122,7 @@ $('#quantityunit-form input').keyup(function(event)
 	Grocy.FrontendHelpers.ValidateForm('quantityunit-form');
 });
 
-$('#quantityunit-form input').keydown(function(event)
+$('#quantityunit-form input').keydown(function (event)
 {
 	if (event.keyCode === 13) // Enter
 	{
@@ -152,12 +152,12 @@ quConversionsTable.columns.adjust().draw();
 Grocy.Components.UserfieldsForm.Load();
 $("#name").trigger("keyup");
 Grocy.FrontendHelpers.ValidateForm('quantityunit-form');
-setTimeout(function()
+setTimeout(function ()
 {
 	$('#name').focus();
 }, Grocy.FormFocusDelay);
 
-$(document).on('click', '.qu-conversion-delete-button', function(e)
+$(document).on('click', '.qu-conversion-delete-button', function (e)
 {
 	var objectId = $(e.currentTarget).attr('data-qu-conversion-id');
 
@@ -174,16 +174,16 @@ $(document).on('click', '.qu-conversion-delete-button', function(e)
 				className: 'btn-danger'
 			}
 		},
-		callback: function(result)
+		callback: function (result)
 		{
 			if (result === true)
 			{
 				Grocy.Api.Delete('objects/quantity_unit_conversions/' + objectId, {},
-					function(result)
+					function (result)
 					{
 						window.location.reload();
 					},
-					function(xhr)
+					function (xhr)
 					{
 						console.error(xhr);
 					}
@@ -193,7 +193,7 @@ $(document).on('click', '.qu-conversion-delete-button', function(e)
 	});
 });
 
-$("#test-quantityunit-plural-forms-button").on("click", function(e)
+$("#test-quantityunit-plural-forms-button").on("click", function (e)
 {
 	e.preventDefault();
 
@@ -204,7 +204,7 @@ $("#test-quantityunit-plural-forms-button").on("click", function(e)
 		message: '<iframe class="embed-responsive" src="' + U("/quantityunitpluraltesting?embedded&qu=") + Grocy.EditObjectId.toString() + '"></iframe>',
 		closeButton: false,
 		size: "large",
-		callback: function(result)
+		callback: function (result)
 		{
 			Grocy.QuantityUnitEditFormRedirectUri = undefined;
 			Grocy.FrontendHelpers.EndUiBusy("quantityunit-form");

@@ -400,15 +400,9 @@ Grocy.FrontendHelpers.ShowGenericError = function (message, exception)
 	toastr.error(__t(message) + '<br><br>' + __t('Click to show technical details'), '', {
 		onclick: function ()
 		{
-			var errorDetails = JSON.stringify(exception, null, 4);
-			if (typeof exception === "object" && exception !== null && exception.hasOwnProperty("error_message"))
-			{
-				errorDetails = exception.error_message;
-			}
-
 			bootbox.alert({
 				title: __t('Error details'),
-				message: '<p class="text-monospace my-0">' + errorDetails + '</p>',
+				message: '<p class="text-monospace my-0">' + JSON.stringify(exception).replace(/\\"/g, '"') + '</p>',
 				closeButton: false,
 				className: "wider"
 			});

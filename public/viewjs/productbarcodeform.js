@@ -1,4 +1,4 @@
-﻿$('#save-barcode-button').on('click', function(e)
+﻿$('#save-barcode-button').on('click', function (e)
 {
 	e.preventDefault();
 
@@ -22,7 +22,7 @@
 	if (Grocy.EditMode === 'create')
 	{
 		Grocy.Api.Post('objects/product_barcodes', jsonData,
-			function(result)
+			function (result)
 			{
 				Grocy.EditObjectId = result.created_object_id;
 				Grocy.Components.UserfieldsForm.Save()
@@ -30,10 +30,10 @@
 				window.parent.postMessage(WindowMessageBag("ProductBarcodesChanged"), Grocy.BaseUrl);
 				window.parent.postMessage(WindowMessageBag("CloseLastModal"), Grocy.BaseUrl);
 			},
-			function(xhr)
+			function (xhr)
 			{
 				Grocy.FrontendHelpers.EndUiBusy("barcode-form");
-				Grocy.FrontendHelpers.ShowGenericError('Error while saving, probably this item already exists', xhr.response);
+				Grocy.FrontendHelpers.ShowGenericError('A backend (API) error occured (this item likely already exists)', xhr.response);
 			}
 		);
 	}
@@ -41,36 +41,36 @@
 	{
 		Grocy.Components.UserfieldsForm.Save();
 		Grocy.Api.Put('objects/product_barcodes/' + Grocy.EditObjectId, jsonData,
-			function(result)
+			function (result)
 			{
 				window.parent.postMessage(WindowMessageBag("ProductBarcodesChanged"), Grocy.BaseUrl);
 				window.parent.postMessage(WindowMessageBag("CloseLastModal"), Grocy.BaseUrl);
 			},
-			function(xhr)
+			function (xhr)
 			{
 				Grocy.FrontendHelpers.EndUiBusy("barcode-form");
-				Grocy.FrontendHelpers.ShowGenericError('Error while saving, probably this item already exists', xhr.response);
+				Grocy.FrontendHelpers.ShowGenericError('A backend (API) error occured (this item likely already exists)', xhr.response);
 			}
 		);
 	}
 });
 
-$('#barcode').on('keyup', function(e)
+$('#barcode').on('keyup', function (e)
 {
 	Grocy.FrontendHelpers.ValidateForm('barcode-form');
 });
 
-$('#qu_id').on('change', function(e)
+$('#qu_id').on('change', function (e)
 {
 	Grocy.FrontendHelpers.ValidateForm('barcode-form');
 });
 
-$('#display_amount').on('keyup', function(e)
+$('#display_amount').on('keyup', function (e)
 {
 	Grocy.FrontendHelpers.ValidateForm('barcode-form');
 });
 
-$('#barcode-form input').keydown(function(event)
+$('#barcode-form input').keydown(function (event)
 {
 	if (event.keyCode === 13) // Enter
 	{
@@ -100,14 +100,14 @@ if (Grocy.EditMode == "edit")
 }
 
 Grocy.FrontendHelpers.ValidateForm('barcode-form');
-setTimeout(function()
+setTimeout(function ()
 {
 	$('#barcode').focus();
 }, Grocy.FormFocusDelay);
 RefreshLocaleNumberInput();
 Grocy.Components.UserfieldsForm.Load()
 
-$(document).on("Grocy.BarcodeScanned", function(e, barcode, target)
+$(document).on("Grocy.BarcodeScanned", function (e, barcode, target)
 {
 	if (target !== "#barcode")
 	{
