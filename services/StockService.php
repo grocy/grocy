@@ -90,7 +90,7 @@ class StockService extends BaseService
 			throw new \Exception('Shopping list does not exist');
 		}
 
-		$expiredProducts = $this->GetExpiredProducts();
+		$expiredProducts = $this->GetDueProducts(1, false, 2);
 		foreach ($expiredProducts as $expiredProduct)
 		{
 			$product = $this->DB->products()->where('id', $expiredProduct->product_id)->fetch();
@@ -753,21 +753,22 @@ class StockService extends BaseService
 		return DatabaseService::GetInstance()->ExecuteDbQuery($sql)->fetchAll(\PDO::FETCH_OBJ);
 	}
 
-	public function GetDueProducts(int $days = 5, bool $excludeOverdue = false)
+	public function GetDueProducts(int $days = 5, bool $excludeOverdue = false, int $dueType = -1)
 	{
+		$andWhereDueType = '';
+		if ($dueType != -1)
+		{
+			$andWhereDueType = "AND due_type = $dueType";
+		}
+
 		if ($excludeOverdue)
 		{
-			return $this->GetCurrentStock("WHERE best_before_date <= date('now', '$days days') AND best_before_date >= date()");
+			return $this->GetCurrentStock("WHERE best_before_date <= date('now', '$days days') AND best_before_date >= date() $andWhereDueType");
 		}
 		else
 		{
-			return $this->GetCurrentStock("WHERE best_before_date <= date('now', '$days days')");
+			return $this->GetCurrentStock("WHERE best_before_date <= date('now', '$days days') $andWhereDueType");
 		}
-	}
-
-	public function GetExpiredProducts()
-	{
-		return $this->GetCurrentStock('WHERE best_before_date < date() AND due_type = 2');
 	}
 
 	public function GetMissingProducts()

@@ -11,6 +11,7 @@
 ### Stock
 
 - Optimized that "Presets for new products" (stock settings / top right corner settings menu) are now also applied for products created by external barcode lookup plugins
+- Fixed that the status filter "_n_ products are overdue" on the stock overview page also counted/included expired products
 - Fixed that copying a product with a "Quantity unit stock" not equal to its "Default quantity unit purchase" failed
 - Fixed that on the transfer page the "Use a specific stock item" dropdown was not filtered correctly after selecting a product which has stock at more than one location
 - Fixed that pie chart items on the stock report "Spendings" were not colored when having more than 22 entries
@@ -60,5 +61,6 @@
 
 ### API
 
+- Endpoint `/stock/volatile`: Fixed that `overdue_products` also included expired products (so those already listed in `expired_products`)
 - New API endpoint `/stock/shoppinglist/copy` (to copy a shopping list)
 - The API endpoints `/stock/products/{productId}/open` and `/stock/products/by-barcode/{barcode}/open` now support a new (optional) `location_id` request body parameter (to only open stock entries at that location)

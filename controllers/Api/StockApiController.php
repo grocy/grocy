@@ -391,9 +391,9 @@ class StockApiController extends BaseApiController
 			$nextXDays = $request->getQueryParams()['due_soon_days'];
 		}
 
-		$dueProducts = StockService::GetInstance()->GetDueProducts($nextXDays, true);
-		$overdueProducts = StockService::GetInstance()->GetDueProducts(-1);
-		$expiredProducts = StockService::GetInstance()->GetExpiredProducts();
+		$dueProducts = StockService::GetInstance()->GetDueProducts($nextXDays, true, 1);
+		$overdueProducts = StockService::GetInstance()->GetDueProducts(-1, false, 1);
+		$expiredProducts = StockService::GetInstance()->GetDueProducts(-1, false, 2);
 		$missingProducts = StockService::GetInstance()->GetMissingProducts();
 		return $this->ApiResponse($response, [
 			'due_products' => $dueProducts,
