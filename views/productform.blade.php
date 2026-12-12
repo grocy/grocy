@@ -233,8 +233,7 @@
 
 			@if(GROCY_FEATURE_FLAG_STOCK_BEST_BEFORE_DATE_TRACKING)
 			<div class="form-group">
-				<label class="d-block my-0"
-					for="location_id">{{ $__t('Due date type') }}
+				<label class="d-block my-0">{{ $__t('Due date type') }}
 					<i class="fa-solid fa-question-circle text-muted"
 						data-toggle="tooltip"
 						data-trigger="hover click"

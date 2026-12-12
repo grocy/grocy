@@ -13,6 +13,11 @@ if (Grocy.FeatureFlags.GROCY_FEATURE_FLAG_LABEL_PRINTER)
 	$("#product_presets_default_stock_label_type").val(Grocy.UserSettings.product_presets_default_stock_label_type);
 }
 
+if (Grocy.FeatureFlags.GROCY_FEATURE_FLAG_STOCK_BEST_BEFORE_DATE_TRACKING)
+{
+	$("#product_presets_default_due_type").val(Grocy.UserSettings.product_presets_default_due_type);
+}
+
 $("#stock_due_soon_days").val(Grocy.UserSettings.stock_due_soon_days);
 $("#stock_default_purchase_amount").val(Grocy.UserSettings.stock_default_purchase_amount);
 $("#stock_default_consume_amount").val(Grocy.UserSettings.stock_default_consume_amount);
@@ -53,7 +58,7 @@ if (BoolVal(Grocy.UserSettings.stock_auto_decimal_separator_prices))
 
 RefreshLocaleNumberInput();
 
-$("#stock_default_consume_amount_use_quick_consume_amount").on("click", function()
+$("#stock_default_consume_amount_use_quick_consume_amount").on("click", function ()
 {
 	if (this.checked)
 	{

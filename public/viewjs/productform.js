@@ -423,6 +423,14 @@ if (Grocy.EditMode === "create" || GetUriParam("flow") == "InplaceNewProductByEx
 	{
 		$("#default_stock_label_type").val(Grocy.UserSettings.product_presets_default_stock_label_type);
 	}
+
+	if (Grocy.FeatureFlags.GROCY_FEATURE_FLAG_STOCK_BEST_BEFORE_DATE_TRACKING)
+	{
+		if (Grocy.UserSettings.product_presets_default_due_type == 2)
+		{
+			$("#due-type-expiration").click();
+		}
+	}
 }
 
 Grocy.Components.ProductPicker.GetPicker().on('change', function (e)

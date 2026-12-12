@@ -10,6 +10,7 @@
 
 ### Stock
 
+- Added a new "Presets for new products" stock setting for the "Due date type" option of new products
 - Optimized that "Presets for new products" (stock settings / top right corner settings menu) are now also applied for products created by external barcode lookup plugins
 - Fixed that the status filter "_n_ products are overdue" on the stock overview page also counted/included expired products
 - Fixed that copying a product with a "Quantity unit stock" not equal to its "Default quantity unit purchase" failed

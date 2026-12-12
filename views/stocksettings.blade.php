@@ -77,6 +77,18 @@
 			</div>
 			@endif
 
+			@if(GROCY_FEATURE_FLAG_STOCK_BEST_BEFORE_DATE_TRACKING)
+			<div class="form-group">
+				<label for="product_presets_default_due_type">{{ $__t('Due date type') }}</label>
+				<select class="custom-control custom-select user-setting-control"
+					id="product_presets_default_due_type"
+					data-setting-key="product_presets_default_due_type">
+					<option value="1">{{ $__t('Best before date') }}</option>
+					<option value="2">{{ $__t('Expiration date') }}</option>
+				</select>
+			</div>
+			@endif
+
 			@if(GROCY_FEATURE_FLAG_LABEL_PRINTER)
 			<div class="form-group">
 				<label for="product_presets_default_stock_label_type">{{ $__t('Default stock entry label') }}</label>
