@@ -232,32 +232,24 @@ class GenericEntityApiController extends BaseApiController
 		$userfields = UserfieldsService::GetInstance()->GetFields($args['entity']);
 		if (count($userfields) > 0)
 		{
-			$allUserfieldValues = UserfieldsService::GetInstance()->GetAllValues($args['entity']);
+			$allUserfieldValues = UserfieldsService::GetInstance()->GetAllValues($args['entity'], true);
+
+			$defaultUserfieldValues = [];
+			foreach ($userfields as $userfield)
+			{
+				$defaultUserfieldValues[$userfield->name] = null;
+			}
+
+			// TODO: Handle this somehow more generically
+			$userfieldReference = 'id';
+			if ($args['entity'] == 'stock')
+			{
+				$userfieldReference = 'stock_id';
+			}
 
 			foreach ($objects as $object)
 			{
-				$userfieldKeyValuePairs = null;
-				foreach ($userfields as $userfield)
-				{
-					// TODO: Handle this somehow more generically
-					$userfieldReference = 'id';
-					if ($args['entity'] == 'stock')
-					{
-						$userfieldReference = 'stock_id';
-					}
-
-					$value = FindObjectInArrayByPropertyValue(FindAllObjectsInArrayByPropertyValue($allUserfieldValues, 'object_id', $object->{$userfieldReference}), 'name', $userfield->name);
-					if ($value)
-					{
-						$userfieldKeyValuePairs[$userfield->name] = $value->value;
-					}
-					else
-					{
-						$userfieldKeyValuePairs[$userfield->name] = null;
-					}
-				}
-
-				$object->userfields = $userfieldKeyValuePairs;
+				$object->userfields = array_replace($defaultUserfieldValues, $allUserfieldValues[$object->{$userfieldReference}] ?? []);
 			}
 		}
 

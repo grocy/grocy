@@ -65,5 +65,6 @@
 ### API
 
 - Endpoint `/stock/volatile`: Fixed that `overdue_products` also included expired products (so those already listed in `expired_products`)
+- Endpoint `/objects/{entity}`: Improved performance when the objects have a lot of Userfields
 - New API endpoint `/stock/shoppinglist/copy` (to copy a shopping list)
 - The API endpoints `/stock/products/{productId}/open` and `/stock/products/by-barcode/{barcode}/open` now support a new (optional) `location_id` request body parameter (to only open stock entries at that location)

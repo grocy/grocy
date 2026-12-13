@@ -26,15 +26,26 @@ class UserfieldsService extends BaseService
 		return $this->DB->userfields()->orderBy('name', 'COLLATE NOCASE')->fetchAll();
 	}
 
-	public function GetAllValues($entity)
+	public function GetAllValues($entity, $asKeyValuePairsByObjectId = false)
 	{
 		if (!$this->IsValidExposedEntity($entity))
 		{
 			throw new \Exception('Entity does not exist or is not exposed');
 		}
 
-		$userfields = $this->GetFields($entity);
-		return $this->DB->userfield_values_resolved()->where('entity', $entity)->orderBy('name', 'COLLATE NOCASE')->fetchAll();
+		if ($asKeyValuePairsByObjectId)
+		{
+			$data = [];
+			foreach ($this->DB->userfield_values_resolved()->where('entity', $entity) as $userfieldValue)
+			{
+				$data[$userfieldValue->object_id][$userfieldValue->name] = $userfieldValue->value;
+			}
+			return $data;
+		}
+		else
+		{
+			return $this->DB->userfield_values_resolved()->where('entity', $entity)->orderBy('name', 'COLLATE NOCASE')->fetchAll();
+		}
 	}
 
 	public function GetEntities()
