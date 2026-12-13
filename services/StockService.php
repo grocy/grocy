@@ -373,6 +373,16 @@ class StockService extends BaseService
 			['old_list_id' => $listId, 'new_list_id' => $lastInsertId]
 		);
 
+		DatabaseService::GetInstance()->ExecuteDbStatement(
+			'INSERT INTO userfield_values
+				(field_id, object_id, value)
+			SELECT id, :last_insert_id, value
+			FROM userfield_values_resolved
+			WHERE entity = \'products\'
+				AND object_id = :product_id',
+			['product_id' => $productId, 'last_insert_id' => $lastInsertId]
+		);
+
 		return $lastInsertId;
 	}
 
@@ -1837,6 +1847,17 @@ class StockService extends BaseService
 						AND MIN(q2.from_qu_id, q2.to_qu_id) = MIN(q.from_qu_id, q.to_qu_id)
 						AND MAX(q2.from_qu_id, q2.to_qu_id) = MAX(q.from_qu_id, q.to_qu_id)
 					)', // The corresponding inverse conversion is automatically created by a trigger
+			['product_id' => $productId, 'last_insert_id' => $lastInsertId]
+		);
+
+		// Copy Userfield values
+		DatabaseService::GetInstance()->ExecuteDbStatement(
+			'INSERT INTO userfield_values
+				(field_id, object_id, value)
+			SELECT id, :last_insert_id, value
+			FROM userfield_values_resolved
+			WHERE entity = \'products\'
+				AND object_id = :product_id',
 			['product_id' => $productId, 'last_insert_id' => $lastInsertId]
 		);
 

@@ -2,7 +2,7 @@ DROP VIEW userfield_values_resolved;
 CREATE VIEW userfield_values_resolved
 AS
 SELECT
-	u.id, -- Dummy, LessQL needs an id column
+	u.id,
 	u.entity,
 	u.name,
 	u.caption,
@@ -20,7 +20,7 @@ UNION
 
 -- Kind of a hack, include userentity userfields also for the table userobjects
 SELECT
-	u.id, -- Dummy, LessQL needs an id column,
+	u.id,
 	'userobjects',
 	u.name,
 	u.caption,
