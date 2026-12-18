@@ -636,8 +636,8 @@ msgstr "Вжити всі інгрідієнти цього рецепту"
 msgid "Click to show technical details"
 msgstr "Натисніть, щоб показати технічні деталі"
 
-msgid "Error while saving, probably this item already exists"
-msgstr "Помилка при збереженні, схоже що цей об'єкт вже існує"
+msgid "A backend (API) error occured (this item likely already exists)"
+msgstr ""
 
 msgid "Error details"
 msgstr "Деталі помилки"

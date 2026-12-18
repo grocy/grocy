@@ -591,8 +591,8 @@ msgstr "이 조리법에 필요한 모든 재료를 소모"
 msgid "Click to show technical details"
 msgstr "기술 정보를 보려면 클릭하십시오"
 
-msgid "Error while saving, probably this item already exists"
-msgstr "저장하는 동안 오류가 발생했습니다. 이 항목이 이미 있을 수 있습니다."
+msgid "A backend (API) error occured (this item likely already exists)"
+msgstr ""
 
 msgid "Error details"
 msgstr "오류 상세정보"

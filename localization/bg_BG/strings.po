@@ -613,8 +613,8 @@ msgstr "Консумирай всички съставки, необходими
 msgid "Click to show technical details"
 msgstr "Click за допълнителни технически подробности"
 
-msgid "Error while saving, probably this item already exists"
-msgstr "Грешка при запис, вероятно артикула вече съществува"
+msgid "A backend (API) error occured (this item likely already exists)"
+msgstr ""
 
 msgid "Error details"
 msgstr "Подробности за грешката"

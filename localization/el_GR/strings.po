@@ -621,8 +621,8 @@ msgstr "Καταναλώστε όλα τα συστατικά που απαιτ�
 msgid "Click to show technical details"
 msgstr "Κάντε κλικ για να εμφανίσετε τεχνικές λεπτομέρειες"
 
-msgid "Error while saving, probably this item already exists"
-msgstr "Σφάλμα κατά την αποθήκευση, πιθανώς αυτό το στοιχείο υπάρχει ήδη"
+msgid "A backend (API) error occured (this item likely already exists)"
+msgstr ""
 
 msgid "Error details"
 msgstr "Λεπτομέρειες σφάλματος"

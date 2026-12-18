@@ -617,8 +617,8 @@ msgstr "Consumir tots els ingredients requerits per aquesta recepta"
 msgid "Click to show technical details"
 msgstr "Clica aquí per mostrar els detalls técnics"
 
-msgid "Error while saving, probably this item already exists"
-msgstr "Error al desar, probablement aquest ítem ja existeix"
+msgid "A backend (API) error occured (this item likely already exists)"
+msgstr ""
 
 msgid "Error details"
 msgstr "Detalls de l'error"

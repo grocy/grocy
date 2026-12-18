@@ -631,8 +631,8 @@ msgstr "Spotrebovať všetky suroviny použité v tomto recepte"
 msgid "Click to show technical details"
 msgstr "Kliknite pre zobrazenie technických podrobností"
 
-msgid "Error while saving, probably this item already exists"
-msgstr "Chyba počas ukladania, táto položka už pravdepodobne existuje"
+msgid "A backend (API) error occured (this item likely already exists)"
+msgstr ""
 
 msgid "Error details"
 msgstr "Podrobnosti o chybe"

@@ -601,10 +601,8 @@ msgstr "சமையல் குறிப்பிலுள்ள அனைத�
 msgid "Click to show technical details"
 msgstr "நுட்ப விவரங்களைப் பார்க்க இங்கு சொடுக்கவும்"
 
-msgid "Error while saving, probably this item already exists"
+msgid "A backend (API) error occured (this item likely already exists)"
 msgstr ""
-"சேமிக்கும் போது பிழை ஏற்பட்டது, இந்த பொருள் ஏற்கனவே பதிவு "
-"செய்யப்பட்டிருக்கலாம்"
 
 msgid "Error details"
 msgstr "பிழையின் விவரங்கள்"

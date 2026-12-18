@@ -627,8 +627,8 @@ msgstr "Consumă toate ingredientele necesare acestei rețete"
 msgid "Click to show technical details"
 msgstr "Faceți clic pentru a afișa detalii tehnice"
 
-msgid "Error while saving, probably this item already exists"
-msgstr "Eroare în timpul salvării, probabil că acest element există deja"
+msgid "A backend (API) error occured (this item likely already exists)"
+msgstr ""
 
 msgid "Error details"
 msgstr "Detalii eroare"

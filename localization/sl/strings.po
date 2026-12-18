@@ -636,8 +636,8 @@ msgstr "Porabi vse sestavine potrebne za ta recept"
 msgid "Click to show technical details"
 msgstr "Klikni za prikaz tehničnih podrobnosti"
 
-msgid "Error while saving, probably this item already exists"
-msgstr "Napaka pri shranjevanju, ta element verjetno že obstaja"
+msgid "A backend (API) error occured (this item likely already exists)"
+msgstr ""
 
 msgid "Error details"
 msgstr "Podrobnosti napake"

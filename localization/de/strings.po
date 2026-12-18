@@ -623,8 +623,10 @@ msgstr ""
 msgid "Click to show technical details"
 msgstr "Hier klicken, um technische Details anzuzeigen"
 
-msgid "Error while saving, probably this item already exists"
-msgstr "Fehler beim Speichern, möglicherweise existiert das Element bereits"
+msgid "A backend (API) error occured (this item likely already exists)"
+msgstr ""
+"Es ist ein Backend-Fehler (API) aufgetreten (dieses Element existiert "
+"wahrscheinlich bereits)"
 
 msgid "Error details"
 msgstr "Fehlerdetails"

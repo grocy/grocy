@@ -16,6 +16,7 @@
 # José Rugel <joserugel@gmail.com>, 2026
 # Ankue <ankue.spam@gmail.com>, 2026
 # Fernando Sánchez <fernando.l.sanchez@gmail.com>, 2026
+# Enrique Albaladejo, 2026
 # 
 msgid ""
 msgstr ""
@@ -23,7 +24,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2019-05-01T17:59:17+00:00\n"
 "PO-Revision-Date: 2019-05-01 17:42+0000\n"
-"Last-Translator: Fernando Sánchez <fernando.l.sanchez@gmail.com>, 2026\n"
+"Last-Translator: Enrique Albaladejo, 2026\n"
 "Language-Team: Spanish (https://app.transifex.com/grocy/teams/93189/es/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -111,7 +112,7 @@ msgid "Stores"
 msgstr "Tiendas"
 
 msgid "Quantity units"
-msgstr "Unidades"
+msgstr "Unidades de medida"
 
 msgid "Chores"
 msgstr "Tareas del hogar"
@@ -147,7 +148,7 @@ msgid "Product overview"
 msgstr "Resumen de producto"
 
 msgid "Stock quantity unit"
-msgstr "Unidad de inventario"
+msgstr "Unidad de medida de inventario"
 
 msgid "Stock amount"
 msgstr "Existencias"
@@ -228,10 +229,10 @@ msgid "Default best before days"
 msgstr "Días hasta la fecha de consumo preferente predeterminados"
 
 msgid "Default quantity unit purchase"
-msgstr "Unidad de compra predeterminada"
+msgstr "Unidad de medida predeterminada para la compra"
 
 msgid "Quantity unit stock"
-msgstr "Unidad de inventario"
+msgstr "Unidad de medida de inventario"
 
 msgid "Create location"
 msgstr "Crear ubicación"
@@ -240,7 +241,7 @@ msgid "Create store"
 msgstr "Crear tienda"
 
 msgid "Create quantity unit"
-msgstr "Crear unidad"
+msgstr "Crear unidad de medida"
 
 msgid "Period type"
 msgstr "Tipo de periodo"
@@ -264,7 +265,7 @@ msgid "Edit chore"
 msgstr "Modificar tarea del hogar"
 
 msgid "Edit quantity unit"
-msgstr "Modificar unidad"
+msgstr "Modificar unidad de medida"
 
 msgid "Edit product"
 msgstr "Modificar producto"
@@ -301,7 +302,7 @@ msgid "Invalid credentials, please try again"
 msgstr "Credenciales inválidas, intente nuevamente"
 
 msgid "Are you sure you want to delete battery \"%s\"?"
-msgstr ""
+msgstr "¿Está seguro de querer eliminar la batería \"%s\"?"
 
 msgid "Yes"
 msgstr "Sí"
@@ -310,7 +311,7 @@ msgid "No"
 msgstr "No"
 
 msgid "Are you sure you want to delete chore \"%s\"?"
-msgstr ""
+msgstr "¿Está seguro de querer eliminar la tarea del hogar \"%s\"?"
 
 msgid "\"%s\" could not be resolved to a product, how do you want to proceed?"
 msgstr "\"%s\" no se pudo asociar a ningún producto, ¿cómo quiere proceder?"
@@ -332,16 +333,16 @@ msgstr ""
 "Añadir como producto nuevo y rellenar el código de barras automáticamente"
 
 msgid "Are you sure you want to delete quantity unit \"%s\"?"
-msgstr ""
+msgstr "¿Está seguro de eliminar la unidad de medida \"%s\"?"
 
 msgid "Are you sure you want to delete product \"%s\"?"
-msgstr ""
+msgstr "¿Está seguro de querer eliminar el producto \"%s\"?"
 
 msgid "Are you sure you want to delete location \"%s\"?"
-msgstr ""
+msgstr "¿Está seguro de querer eliminar la ubicación \"%s\"?"
 
 msgid "Are you sure you want to delete store \"%s\"?"
-msgstr ""
+msgstr "¿Está seguro de querer eliminar la tienda \"%s\"?"
 
 msgid "Manage API keys"
 msgstr "Administrar las claves de API"
@@ -422,7 +423,7 @@ msgid "A location is required"
 msgstr "Es necesaria una ubicación"
 
 msgid "A quantity unit is required"
-msgstr "Es necesaria una unidad"
+msgstr "Es necesaria una unidad de medida"
 
 msgid "A period type is required"
 msgstr "Es necesario un tipo de periodo"
@@ -455,13 +456,13 @@ msgid "Edit recipe ingredient"
 msgstr "Modificar ingrediente de la receta"
 
 msgid "Are you sure you want to delete recipe \"%s\"?"
-msgstr ""
+msgstr "¿Está seguro de querer eliminar la receta \"%s\"?"
 
 msgid "Are you sure you want to delete recipe ingredient \"%s\"?"
-msgstr ""
+msgstr "¿Está seguro de querer eliminar el ingrediente \"%s\" de la receta?"
 
 msgid "Are you sure you want to empty shopping list \"%s\"?"
-msgstr ""
+msgstr "¿Está seguro de querer vaciar la lista de la compra \"%s\"?"
 
 msgid "Clear list"
 msgstr "Vaciar lista"
@@ -516,6 +517,8 @@ msgid ""
 "Are you sure you want to put all missing ingredients for recipe \"%s\" on "
 "the shopping list?"
 msgstr ""
+"¿Está seguro de querer poner todos los ingredientes faltantes para la receta"
+" \"%s\" en la lista de la compra?"
 
 msgid "Manage users"
 msgstr "Administrar usuarios"
@@ -527,7 +530,7 @@ msgid "Users"
 msgstr "Usuarios"
 
 msgid "Are you sure you want to delete user \"%s\"?"
-msgstr ""
+msgstr "¿Está seguro de querer eliminar el usuario \"%s\"?"
 
 msgid "Create user"
 msgstr "Crear usuario"
@@ -622,7 +625,7 @@ msgid "in singular form"
 msgstr "en singular"
 
 msgid "Quantity unit"
-msgstr "Unidad"
+msgstr "Unidad de medida"
 
 msgid "Only check if any amount is in stock"
 msgstr "Solo comprobar si hay existencias"
@@ -632,9 +635,14 @@ msgid ""
 "(ingredients marked with \"only check if any amount is in stock\" will be "
 "ignored)?"
 msgstr ""
+"¿Está seguro de querer consumir todos los ingredientes necesarios para la "
+"receta \"%s\"? (Los ingredientes marcados con \"solo comprobar si hay "
+"existencias\" serán ignorados)"
 
 msgid "Removed all in stock ingredients needed by recipe \"%s\" from stock"
 msgstr ""
+"Se han eliminado del inventario todos los ingredientes requeridos por la "
+"receta \"%s\""
 
 msgid "Consume all ingredients needed by this recipe"
 msgstr "Consumir todos los ingredientes necesarios para esta receta"
@@ -642,8 +650,8 @@ msgstr "Consumir todos los ingredientes necesarios para esta receta"
 msgid "Click to show technical details"
 msgstr "Mostrar detalles técnicos"
 
-msgid "Error while saving, probably this item already exists"
-msgstr "Error al guardar, probablemente este artículo ya existe"
+msgid "A backend (API) error occured (this item likely already exists)"
+msgstr ""
 
 msgid "Error details"
 msgstr "Detalles del error"
@@ -685,7 +693,7 @@ msgid "Edit task"
 msgstr "Modificar tarea"
 
 msgid "Are you sure you want to delete task \"%s\"?"
-msgstr ""
+msgstr "¿Está seguro de querer eliminar la tarea \"%s\"?"
 
 msgid "%s task is due to be done"
 msgid_plural "%s tasks are due to be done"
@@ -721,10 +729,10 @@ msgid "Product group"
 msgstr "Grupo de productos"
 
 msgid "Are you sure you want to delete product group \"%s\"?"
-msgstr ""
+msgstr "¿Está seguro de querer eliminar el grupo de producto \"%s\"?"
 
 msgid "Remember Me"
-msgstr ""
+msgstr "Recuérdame"
 
 msgid "Status"
 msgstr "Estado"
@@ -889,9 +897,9 @@ msgstr "Sin abrir"
 
 msgid "Opened"
 msgid_plural "Opened"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Abierto"
+msgstr[1] "Abiertos"
+msgstr[2] "Abierto"
 
 msgid "%s opened"
 msgstr "%s abierto"
@@ -1030,8 +1038,8 @@ msgstr "Número de productos"
 msgid ""
 "Type a new product name or barcode and hit TAB or ENTER to start a workflow"
 msgstr ""
-"Escribe un nuevo producto o código de barras y pulsa TAB para iniciar un "
-"proceso"
+"Escribe un nuevo producto o código de barras y pulsa TAB o INTRO para "
+"iniciar un proceso"
 
 msgid ""
 "This will be used as the default setting when adding this product as a "
@@ -1065,7 +1073,7 @@ msgid "Create shopping list"
 msgstr "Crear lista de la compra"
 
 msgid "Are you sure you want to delete shopping list \"%s\"?"
-msgstr ""
+msgstr "¿Está seguro de querer eliminar la lista de la compra \"%s\"?"
 
 msgid "Average shelf life"
 msgstr "Tiempo de conservación promedio"
@@ -1278,7 +1286,7 @@ msgid "Time of printing"
 msgstr "Fecha de impresión"
 
 msgid "Are you sure you want to delete equipment \"%s\"?"
-msgstr ""
+msgstr "¿Está seguro de querer eliminar el equipamiento \"%s\"?"
 
 msgid "Parent product"
 msgstr "Producto padre"
@@ -1305,10 +1313,10 @@ msgid "Default for QU"
 msgstr "Predeterminada para la unidad"
 
 msgid "Quantity unit from"
-msgstr "Unidad inicial"
+msgstr "Unidad de medida origen"
 
 msgid "Quantity unit to"
-msgstr "Unidad final"
+msgstr "Unidad de medida destino"
 
 msgid "This cannot be equal to %s"
 msgstr "Esto no puede ser igual a %s"
@@ -1453,7 +1461,7 @@ msgid "Consume product on chore execution"
 msgstr "Consumir productos en la ejecución de la tarea del hogar"
 
 msgid "Are you sure you want to delete user field \"%s\"?"
-msgstr ""
+msgstr "¿Está seguro de querer eliminar el campo personalizado \"%s\"?"
 
 msgid "Userentities"
 msgstr "Entidades personalizadas"
@@ -1474,7 +1482,7 @@ msgid "Create %s"
 msgstr "Crear %s"
 
 msgid "Are you sure you want to delete this userobject?"
-msgstr ""
+msgstr "¿Está seguro de querer eliminar este objeto personalizado?"
 
 msgid "Icon CSS class"
 msgstr "Clase CSS del icono"
@@ -1486,7 +1494,7 @@ msgid "Configure fields"
 msgstr "Configurar campos"
 
 msgid "Quantity unit plural form testing"
-msgstr "Prueba de la forma plural de la unidad"
+msgstr "Prueba de la forma plural de la unidad de medida"
 
 msgid "Result"
 msgstr "Resultado"
@@ -1530,7 +1538,7 @@ msgid "Energy"
 msgstr "Energía"
 
 msgid "Per stock quantity unit"
-msgstr "Por unidad por inventario"
+msgstr "Por unidad de medida de inventario"
 
 msgid "Barcode scanner testing"
 msgstr "Prueba del escáner de código de barras"
@@ -1554,18 +1562,18 @@ msgid "Display recipe"
 msgstr "Mostrar receta"
 
 msgid "Accumulate sub products min. stock amount"
-msgstr "Acumular mínimos de existencias de subproductos"
+msgstr "Acumular la cantidad mínima de existencias de los subproductos"
 
 msgid ""
 "If enabled, the min. stock amount of sub products will be accumulated into "
 "this product, means the sub product will never be missing, only this product"
 msgstr ""
-"Si está activado, los mínimos de existencias de los subproductos se "
-"acumularán en este producto. Los subproductos nunca faltarán, solo este "
-"producto"
+"Si se activa esta opción, la cantidad mínima de existencias de los "
+"subproductos se acumulará en este producto, lo que significa que nunca "
+"faltará el subproducto, sino solo este producto"
 
 msgid "Are you sure you want to remove this conversion?"
-msgstr ""
+msgstr "¿Está seguro de querer eliminar esta conversión?"
 
 msgid "Unit price"
 msgstr "Precio unitario"
@@ -1574,7 +1582,7 @@ msgid "Total price"
 msgstr "Precio total"
 
 msgid "in %s and based on the purchase quantity unit"
-msgstr "en %s y basado en la cantidad de unidades de compra"
+msgstr "en %s y en función de la unidad de medida de compra"
 
 msgid "Unlimited"
 msgstr "Ilimitado"
@@ -1583,7 +1591,7 @@ msgid "Clear"
 msgstr "Borrar"
 
 msgid "Are you sure you want to remove the included recipe \"%s\"?"
-msgstr ""
+msgstr "¿Está seguro de querer eliminar la receta incluida \"%s\"?"
 
 msgid "Period interval"
 msgstr "Intervalo del período"
@@ -1665,8 +1673,8 @@ msgid ""
 "When a product is selected, one unit (per serving in stock quantity unit) "
 "will be added to stock on consuming this recipe"
 msgstr ""
-"Cuando se seleccione un producto, una unidad (en unidades de inventario por "
-"ración) será añadida al inventario al consumir esta receta"
+"Cuando se seleccione un producto, se añadirá una unidad (por ración, en la "
+"unidad de medida de inventario) al inventario al consumir esta receta"
 
 msgid "Produces product"
 msgstr "Produce producto"
@@ -1678,7 +1686,7 @@ msgid "Booking does not exist or was already undone"
 msgstr "La entrada no existe o ya se ha deshecho"
 
 msgid "Are you sure you want to delete API key \"%s\"?"
-msgstr ""
+msgstr "¿Está seguro de querer eliminar la clave de API \"%s\"?"
 
 msgid "Add note"
 msgstr "Añadir nota"
@@ -1731,7 +1739,7 @@ msgid "Frozen"
 msgstr "Congelado"
 
 msgid "Are you sure you want to delete userentity \"%s\"?"
-msgstr ""
+msgstr "¿Está seguro de querer eliminar la entidad personalizada \"%s\"?"
 
 msgid "Shopping list settings"
 msgstr "Configuración de lista de la compra"
@@ -1825,12 +1833,16 @@ msgid ""
 "due first, then first in first out) for in stock ingredients and on the last"
 " price for missing ones"
 msgstr ""
+"Basándose en los precios de la regla de consumo predeterminada (primero los "
+"abiertos, luego los que vencen primero y, por último, primero en entrar, "
+"primero en salir) para los ingredientes disponibles en inventario y en el "
+"último precio de los que faltan"
 
 msgid "Clear filter"
 msgstr "Limpiar filtro"
 
 msgid "Permissions"
-msgstr ""
+msgstr "Permisos"
 
 msgid "Are you sure you want to remove full permissions for yourself?"
 msgstr "¿Está seguro de querer eliminar permisos totales para usted?"
@@ -1916,7 +1928,7 @@ msgstr "Modificar lista de la compra"
 
 msgid "Save & continue to add quantity unit conversions & barcodes"
 msgstr ""
-"Guardar y continuar a añadir conversiones de unidades de cantidad y códigos "
+"Guardar y continuar añadiendo conversiones de unidades de medida y códigos "
 "de barras"
 
 msgid "Save & return to products"
@@ -1926,7 +1938,7 @@ msgid "Save & continue to add conversions"
 msgstr "Guardar y continuar a añadir conversiones"
 
 msgid "Save & return to quantity units"
-msgstr "Guardar y volver a unidades de cantidad"
+msgstr "Guardar y volver a unidades de medida"
 
 msgid "price"
 msgstr "precio"
@@ -1983,7 +1995,7 @@ msgid ""
 "This is the default quantity unit used on purchase and when adding this "
 "product to the shopping list"
 msgstr ""
-"Esta es la unidad de cantidad predeterminada al comprar y al añadir este "
+"Esta es la unidad de medida predeterminada al comprar y al añadir este "
 "producto a la lista de la compra"
 
 msgid ""
@@ -1994,7 +2006,7 @@ msgstr ""
 " la próxima fecha límite de las existencias del inventario"
 
 msgid "This is due earlier than already in stock items"
-msgstr ""
+msgstr "La fecha límite es anterior a la de los artículos ya en inventario"
 
 msgid ""
 "When enabled, after changing/scanning a product and if all fields could be "
@@ -2012,21 +2024,21 @@ msgid ""
 "This amount is used for the \"quick consume button\" on the stock overview "
 "page (related to quantity unit stock)"
 msgstr ""
-"Esta cantidad se usa para el botón de \"consumo rápido\" en la página de "
-"resumen de inventario (medido en unidades de inventario)"
+"Esta cantidad se utiliza para el \"botón de consumo rápido\" de la página de"
+" resumen de inventario (en unidades de medida de inventario)"
 
 msgid ""
 "This amount is used for the \"quick open button\" on the stock overview page"
 " (related to quantity unit stock)"
 msgstr ""
-"Esta cantidad se usa para el botón de \"apertura rápida\" en la página de "
-"resumen de inventario (medido en unidades de inventario)"
+"Esta cantidad se utiliza para el \"botón de apertura rápida\" de la página "
+"de resumen de inventario (en unidades de medida de inventario)"
 
 msgid "Copy"
 msgstr "Copiar"
 
 msgid "Are you sure you want to remove this barcode?"
-msgstr ""
+msgstr "¿Está seguro de querer eliminar este código de barras?"
 
 msgid "Due date type"
 msgstr "Tipo de fecha límite"
@@ -2234,7 +2246,7 @@ msgid "Reset"
 msgstr "Reiniciar"
 
 msgid "Are you sure you want to reset the table options?"
-msgstr ""
+msgstr "¿Está seguro de querer reiniciar las opciones de tabla?"
 
 msgid "Hide/view columns"
 msgstr "Ocultar/mostrar columnas"
@@ -2304,6 +2316,9 @@ msgid ""
 "below their min. stock amount - enable this to hide this product there "
 "always"
 msgstr ""
+"La página de resumen de existencias muestra todos los productos que tienen "
+"existencias o están por debajo de su nivel mínimo de existencias; active "
+"esta opción para ocultar este producto en dicha página de forma permanente"
 
 msgid "Print options"
 msgstr "Opciones de impresión"
@@ -2376,7 +2391,7 @@ msgid "Only done items"
 msgstr "Solo elementos completados"
 
 msgid "Show only in stock products"
-msgstr ""
+msgstr "Mostrar solo productos con existencias"
 
 msgid "Product description"
 msgstr "Descripción del producto"
@@ -2399,7 +2414,7 @@ msgstr ""
 "Cuando esté activado, este campo debe ser rellenado en el formulario destino"
 
 msgid "In stock products"
-msgstr ""
+msgstr "Productos con existencias"
 
 msgid "Timestamp"
 msgstr "Marca temporal"
@@ -2484,13 +2499,13 @@ msgid "Edit meal plan section"
 msgstr "Editar sección del plan de comidas"
 
 msgid "Are you sure you want to delete meal plan section \"%s\"?"
-msgstr ""
+msgstr "¿Está seguro de querer eliminar la sección del plan de comidas \"%s\"?"
 
 msgid "Section"
 msgstr "Sección"
 
 msgid "Are you sure you want to empty the shopping list?"
-msgstr ""
+msgstr "¿Está seguro de querer vaciar la lista de la compra?"
 
 msgid "This is the default which will be prefilled on purchase"
 msgstr "Esta es la opción por defecto que será prerellenada al comprar"
@@ -2664,8 +2679,8 @@ msgid ""
 "Automatically add products that are below their defined min. stock amount to"
 " the shopping list"
 msgstr ""
-"Agrega automáticamente productos que están por debajo de su mínimo definido."
-" Cantidad de stock a la lista de la compra"
+"Añadir automáticamente a la lista de la compra los productos cuyas "
+"existencias sean inferior a la cantidad mínima definida"
 
 msgid "Reassigned"
 msgstr "Reasignado"
@@ -2714,8 +2729,9 @@ msgid ""
 "This shows all to this product directly or indirectly related quantity units"
 " and their derived conversion factors"
 msgstr ""
-"Muestra todas las unidades de cantidad relacionadas directa o indirectamente"
-" con este producto y sus factores de conversión derivados."
+"Aquí se muestran todas las unidades de medida relacionadas, directa o "
+"indirectamente, con este producto, así como sus factores de conversión "
+"derivados"
 
 msgid "Show resolved conversions"
 msgstr "Mostrar conversiones resueltas"
@@ -2727,12 +2743,11 @@ msgid "Product specific QU conversions"
 msgstr "QU conversiones de producto específico "
 
 msgid "Default quantity unit consume"
-msgstr "Cantidad de unidades de consumo por defecto"
+msgstr "Unidad de medida por defecto para el consumo"
 
 msgid "This is the default quantity unit used when consuming this product"
 msgstr ""
-"Esta es la unidad de cantidad por defecto utilizada al consumir este "
-"producto"
+"Esta es la unidad de medida por defecto utilizada al consumir este producto"
 
 msgid "Add to meal plan"
 msgstr "Añadir al menú"
@@ -2799,20 +2814,20 @@ msgid "Spendings"
 msgstr "Gastos"
 
 msgid "Stock report"
-msgstr "Inventario"
+msgstr "Informe de inventario"
 
 msgid "Out of stock products"
-msgstr ""
+msgstr "Productos agotados"
 
 msgid "Quantity unit for prices"
-msgstr "Unidad para los precios"
+msgstr "Unidad de medida para los precios"
 
 msgid ""
 "When displaying prices for this product, they will be related to this "
 "quantity unit"
 msgstr ""
 "Cuando se muestren los precios para este producto, se mostrarán en términos "
-"de esta unidad de cantidad"
+"de esta unidad de medida"
 
 msgid "This means 1 label will be printed"
 msgid_plural "This means %1$s labels will be printed"
@@ -2821,7 +2836,7 @@ msgstr[1] "Esto significa que %1$s etiqueta será impresa"
 msgstr[2] "Esto significa que %1$s etiquetas serán impresas"
 
 msgid "External barcode lookup"
-msgstr ""
+msgstr "Búsqueda de código de barras externo"
 
 msgid "Error while executing the barcode lookup plugin"
 msgstr "Error al ejecutar el complemento de búsqueda de código de barras"
@@ -2834,55 +2849,69 @@ msgstr "Configurar colores"
 
 msgid "Swap track next schedule / track now buttons"
 msgstr ""
+"Intercambiar los botones \"Registrar próxima ejecución programada\" y "
+"\"Registrar ahora\""
 
 msgid "Scheduled tracking time"
-msgstr ""
+msgstr "Fecha de registro previsto"
 
 msgid "Time of tracking"
-msgstr ""
+msgstr "Fecha de registro"
 
 msgid "Show all out of stock products"
-msgstr ""
+msgstr "Mostrar todos los productos agotados"
 
 msgid ""
 "By default the stock overview page lists all products which are currently in"
 " stock or below their min. stock amount - when this is enabled, all (active)"
 " products are always shown"
 msgstr ""
+"Por defecto, la página de resumen de existencias muestra todos los productos"
+" que se encuentran actualmente con existencias o por debajo de su nivel "
+"mínimo de existencias; cuando se activa esta opción, se muestran siempre "
+"todos los productos (activos)"
 
 msgid "No price information is available for at least one ingredient"
 msgstr ""
+"No hay información disponible del precio de al menos uno de los ingredientes"
 
 msgid ""
 "For ingredients that are only partially in stock, the in stock amount will "
 "be consumed."
 msgstr ""
+"En el caso de los ingredientes de los que solo hay existencias parciales, se"
+" consumirá la cantidad disponible."
 
 msgid "Can't be opened"
-msgstr ""
+msgstr "No puede ser abierto"
 
 msgid "Default purchase price type"
-msgstr ""
+msgstr "Tipo de precio de compra por defecto"
 
 msgid "This will be used as the default price type selection on purchase"
 msgstr ""
+"Esta opción se utilizará como selección predeterminada del tipo de precio en"
+" la compra."
 
 msgid "Unspecified"
-msgstr ""
+msgstr "Sin especificar"
 
 msgid "Round up quantity amounts to the nearest whole number"
-msgstr ""
+msgstr "Redondea las cantidades al número entero más cercano"
 
 msgid "Stock actions"
-msgstr ""
+msgstr "Acciones de inventario"
 
 msgid "List actions"
-msgstr ""
+msgstr "Acciones de lista"
 
 msgid ""
 "After this product was once in stock and when the desired quantity unit "
 "cannot be selected here, first create a corresponding unit conversion"
 msgstr ""
+"Si este producto ha estado disponible en inventario en algún momento y no es"
+" posible seleccionar aquí la unidad de medida deseada, crea primero la "
+"conversión de unidades correspondiente."
 
 # Default / initially created location
 msgid "Fridge"
@@ -2903,25 +2932,25 @@ msgstr[1] "Paquetes"
 msgstr[2] "Paquetes"
 
 msgid "Manage user sessions"
-msgstr ""
+msgstr "Administrar sesiones de usuario"
 
 msgid "Sessions"
-msgstr ""
+msgstr "Sesiones"
 
 msgid "Token type"
-msgstr ""
+msgstr "Tipo de token"
 
 msgid "Token hash"
-msgstr ""
+msgstr "Hash del token"
 
 msgid "Client"
-msgstr ""
+msgstr "Cliente"
 
 msgid "This session"
-msgstr ""
+msgstr "Esta sesión"
 
 msgid "Are you sure you want to delete the selected session?"
-msgstr ""
+msgstr "¿Está seguro de querer eliminar la sesión seleccionada?"
 
 msgid "Last access"
-msgstr ""
+msgstr "Último acceso"

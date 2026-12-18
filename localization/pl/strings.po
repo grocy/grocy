@@ -660,8 +660,8 @@ msgstr "Użyj wszystkich składników wymaganych do tego przepisu"
 msgid "Click to show technical details"
 msgstr "Naciśnij, aby poznać techniczne szczegóły"
 
-msgid "Error while saving, probably this item already exists"
-msgstr "Błąd podczas zapisywania, najprawdopodobniej przedmiot już istnieje"
+msgid "A backend (API) error occured (this item likely already exists)"
+msgstr ""
 
 msgid "Error details"
 msgstr "Szczegóły błędu"

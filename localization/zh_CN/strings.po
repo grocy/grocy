@@ -597,8 +597,8 @@ msgstr "消耗此菜谱所需的全部食材"
 msgid "Click to show technical details"
 msgstr "单击此处显示技术细节"
 
-msgid "Error while saving, probably this item already exists"
-msgstr "保存时发生错误，可能此条目已经存在"
+msgid "A backend (API) error occured (this item likely already exists)"
+msgstr ""
 
 msgid "Error details"
 msgstr "错误详情"

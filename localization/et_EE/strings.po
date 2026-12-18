@@ -606,8 +606,8 @@ msgstr "Tarbi kõik selle retsepti jaoks vajalikud koostisosad"
 msgid "Click to show technical details"
 msgstr "Vajuta, et näidata tehnilisi üksikasju"
 
-msgid "Error while saving, probably this item already exists"
-msgstr "Salvestamise viga, ese võib juba eksisteerida"
+msgid "A backend (API) error occured (this item likely already exists)"
+msgstr ""
 
 msgid "Error details"
 msgstr "Vea üksikasjad"

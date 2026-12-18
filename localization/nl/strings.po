@@ -648,8 +648,8 @@ msgstr "Verbruik alle ingrediënten die voor dit recept nodig zijn"
 msgid "Click to show technical details"
 msgstr "Klik om technische details te tonen"
 
-msgid "Error while saving, probably this item already exists"
-msgstr "Error bij opslaan, waarschijnlijk bestaat dit item al"
+msgid "A backend (API) error occured (this item likely already exists)"
+msgstr ""
 
 msgid "Error details"
 msgstr "Error details"
