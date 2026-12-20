@@ -133,7 +133,7 @@ DROP TRIGGER qu_conversions_custom_constraint_INS;
 CREATE TRIGGER qu_conversions_custom_constraint_INS BEFORE INSERT ON quantity_unit_conversions
 BEGIN
 	/*
-		Necessary because unique constraints don''t include NULL values in SQLite
+		Necessary because unique constraints don't include NULL values in SQLite
 	*/
 SELECT CASE WHEN((
 	SELECT 1
@@ -187,7 +187,7 @@ BEGIN
 	/* This contains practically the same logic as the trigger qu_conversions_custom_constraint_INS */
 
 	/*
-		Necessary because unique constraints don''t include NULL values in SQLite
+		Necessary because unique constraints don't include NULL values in SQLite
 	*/
 SELECT CASE WHEN((
 	SELECT 1
