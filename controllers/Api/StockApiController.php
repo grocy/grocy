@@ -311,7 +311,7 @@ class StockApiController extends BaseApiController
 				$transactionType = $requestBody['transactiontype'];
 			}
 
-			$specificStockEntryId = 'default';
+			$specificStockEntryId = 'any';
 			if (array_key_exists('stock_entry_id', $requestBody) && !empty($requestBody['stock_entry_id']))
 			{
 				$specificStockEntryId = $requestBody['stock_entry_id'];
@@ -588,7 +588,7 @@ class StockApiController extends BaseApiController
 				$locationId = $requestBody['location_id'];
 			}
 
-			$specificStockEntryId = 'default';
+			$specificStockEntryId = 'any';
 			if (array_key_exists('stock_entry_id', $requestBody) && !empty($requestBody['stock_entry_id']))
 			{
 				$specificStockEntryId = $requestBody['stock_entry_id'];
@@ -868,8 +868,7 @@ class StockApiController extends BaseApiController
 				throw new \Exception('A transfer to location is required');
 			}
 
-			$specificStockEntryId = 'default';
-
+			$specificStockEntryId = 'any';
 			if (array_key_exists('stock_entry_id', $requestBody) && !empty($requestBody['stock_entry_id']))
 			{
 				$specificStockEntryId = $requestBody['stock_entry_id'];

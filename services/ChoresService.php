@@ -195,7 +195,7 @@ class ChoresService extends BaseService
 				throw new \Exception('Chore has a product to consume on execution of which not enough is in stock');
 			}
 			$transactionId = uniqid();
-			StockService::GetInstance()->ConsumeProduct($chore->product_id, $chore->product_amount, false, StockService::TRANSACTION_TYPE_CONSUME, 'default', null, null, $transactionId, true);
+			StockService::GetInstance()->ConsumeProduct($chore->product_id, $chore->product_amount, false, StockService::TRANSACTION_TYPE_CONSUME, 'any', null, null, $transactionId, true);
 		}
 
 		$scheduledExecutionTime = $this->DB->chores_current()->where('chore_id = :1', $chore->id)->fetch()->next_estimated_execution_time;
